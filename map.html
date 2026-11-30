@@ -319,8 +319,9 @@ function updateChapterEndingTitle(dt){
  if(endingText.hidden||endingTitleReady)return;
  endingTitleElapsed+=dt;
  const title='제1장　完',start=2,step=.18;
- const n=Math.min(Array.from(title).length,Math.max(0,Math.floor((endingTitleElapsed-start)/step)+1));
- endingLabel.textContent=Array.from(title).slice(0,n).join('');
+ const n=Math.min(title.length,Math.max(0,Math.floor((endingTitleElapsed-start)/step)+1));
+ const visibleTitle=title.slice(0,n);
+ if(endingLabel.textContent!==visibleTitle)endingLabel.textContent=visibleTitle;
  if(endingTitleElapsed>start+title.length*step+1.7)endingSub.textContent='CHAPTER 1 END';
  if(endingTitleElapsed>start+title.length*step+3){endingHint.textContent='화면을 클릭해주세요.';endingTitleReady=true;}
 }
@@ -338,9 +339,10 @@ function playStorageLockedRattle(stronger=false){
   const ac=doorAudioContext;if(ac.state==='suspended')ac.resume().catch(()=>{});
   const now=ac.currentTime,rate=ac.sampleRate,duration=stronger?.65:.43;
   const buffer=ac.createBuffer(1,Math.ceil(rate*duration),rate),data=buffer.getChannelData(0);
+  const beats=stronger?[.02,.19,.36,.52]:[.02,.20];
   for(let i=0;i<data.length;i++){
    const t=i/rate;let amp=0;
-   for(const beat of (stronger?[.02,.19,.36,.52]:[.02,.20]))amp+=Math.exp(-Math.max(0,t-beat)*43)*(t>=beat?1:0);
+   for(const beat of beats)amp+=Math.exp(-Math.max(0,t-beat)*43)*(t>=beat?1:0);
    data[i]=(Math.random()*2-1)*Math.min(1,amp)*.65;
   }
   const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();
@@ -401,11 +403,12 @@ const chairmanBlocked=[
  [85,890,555,125], [895,890,550,125] // 하단 벽(출입구 제외)
 ];
 function enterChairmanRoom(){
-  if(doorTransitioning||scene!==3||!nearChairmanDoor()||!trashKeyObtained)return false;
+  if(doorTransitioning||scene!==3||!nearChairmanDoor()||(!trashKeyObtained&&!chairmanDoorOpened))return false;
   if(!chairmanMap.complete||!chairmanMap.naturalWidth){
     document.getElementById('notice').textContent='images/map_4.png를 HTML과 같은 폴더에 넣어주세요';return false;
   }
-  playChairmanKeyUnlockSound();doorTransitioning=true;clickPath=[];keys.clear();
+  if(!chairmanDoorOpened)playChairmanKeyUnlockSound();else playDoorOpenSound();
+  chairmanDoorOpened=true;doorTransitioning=true;clickPath=[];keys.clear();
   scene=4;MAP_W=chairmanMap.naturalWidth;MAP_H=chairmanMap.naturalHeight;image.src=chairmanMap.src;
   player.x=MAP_W*768/chairmanBaseW;player.y=MAP_H*890/chairmanBaseH;
   zoom=1.0;player.dir='up';player.walk=0;spriteTime=0;
@@ -646,7 +649,7 @@ function returnToSecondFloor(){
 // MAP 02 게시판: 캐릭터가 게시판 바로 앞에 있을 때 E로 조사
 const boardRules=[
   '근무 수칙',
-  '무조건 정시 출근 할 것. (늦으면 관리실 문 안 열어줌)',
+  '무조건 정시 출근할 것. (늦으면 관리실 문 안 열어 줌)',
   '복장은 간편하게, 편하게',
   '첫째도 안전, 둘째도 안전, 셋째는 납품 기일 엄수'
 ];
@@ -826,7 +829,7 @@ addEventListener('keydown',e=>{
 },true);
 // MAP 03 회장실: 상단 중앙 왼쪽의 큰 유리문 (원본 map_3 좌표)
 const chairmanDoor={x1:608,y1:133,x2:812,y2:297,approachX:710,approachY:337,range:115};
-let chairDialogIndex=-1;
+let chairDialogIndex=-1,chairmanDoorOpened=false;
 const chairChoices=document.getElementById('chairChoices');
 const chairButtons=[...chairChoices.querySelectorAll('.choice-option')];
 function nearChairmanDoor(){
@@ -836,6 +839,7 @@ function nearChairmanDoor(){
 }
 function startChairmanDialog(){
   if(!nearChairmanDoor()||chairDialogIndex>=0||boardDialogIndex>=0||trashDialogIndex>=0)return false;
+  if(chairmanDoorOpened)return enterChairmanRoom();
   keys.clear();clickPath=[];chairDialogIndex=0;
   document.getElementById('boardLine').textContent='(회장실)';
   chairChoices.hidden=true;boardDialog.hidden=false;
@@ -880,6 +884,206 @@ addEventListener('keydown',e=>{
   }
 },true);
 let boardDialogIndex=-1;
+let activeBoardLines=boardRules;
+const counter={x1:158,y1:276,x2:554,y2:495,approachX:355,approachY:500,range:115};
+const counterLines=['(카운터다.)','(이미 퇴근한 것 같다..)'];
+function nearCounter(){
+ if(scene!==2)return false;
+ const bx=player.x*indoorBaseW/MAP_W,by=player.y*indoorBaseH/MAP_H;
+ return Math.hypot(bx-counter.approachX,by-counter.approachY)<=counter.range;
+}
+function startCounterDialog(){
+ if(!nearCounter()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=counterLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=counterLines[0];
+ boardDialog.hidden=false;return true;
+}
+// MAP 02 상단 오른쪽 수납장 3개: 공통 조사 대사
+const filingCabinets={x1:355,y1:76,x2:516,y2:224,approachX:435,approachY:253,range:100};
+const filingCabinetLines=['(서류들이 정리되어 있다.)','...\n(이건 건드리면 안 될 것 같다.)'];
+function nearFilingCabinets(){
+ if(scene!==2)return false;
+ const bx=player.x*indoorBaseW/MAP_W,by=player.y*indoorBaseH/MAP_H;
+ return bx>=filingCabinets.x1-25&&bx<=filingCabinets.x2+25&&by>=230&&by<=276;
+}
+function startFilingCabinetDialog(){
+ if(!nearFilingCabinets()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=filingCabinetLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=filingCabinetLines[0];
+ boardDialog.hidden=false;return true;
+}
+// MAP 02 오른쪽 휴게실 테이블 위 신문
+const newspaper={x1:1180,y1:725,x2:1255,y2:780,approachX:1215,approachY:840,range:105};
+const newspaperLines=['(어제 자 신문인 것 같다.)','...\n(중요한 내용은 없어 보인다.)'];
+function nearNewspaper(){
+ if(scene!==2)return false;
+ const bx=player.x*indoorBaseW/MAP_W,by=player.y*indoorBaseH/MAP_H;
+ return Math.hypot(bx-newspaper.approachX,by-newspaper.approachY)<=newspaper.range;
+}
+function startNewspaperDialog(){
+ if(!nearNewspaper()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=newspaperLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=newspaperLines[0];
+ boardDialog.hidden=false;return true;
+}
+// MAP 02 중앙 화분 주변 소파 3개
+const lobbySofas=[{x1:625,y1:583,x2:677,y2:739},{x1:796,y1:583,x2:849,y2:739},{x1:670,y1:675,x2:800,y2:739}];
+const sofaLines=['(소파다.)','(편해 보이지만.. 앉고 싶진 않아.)'];
+function sofaDistance(x,y,r){return Math.hypot(Math.max(r.x1-x,0,x-r.x2),Math.max(r.y1-y,0,y-r.y2));}
+function nearLobbySofas(){
+ if(scene!==2)return false;
+ const bx=player.x*indoorBaseW/MAP_W,by=player.y*indoorBaseH/MAP_H;
+ return lobbySofas.some(r=>sofaDistance(bx,by,r)<=65);
+}
+function startSofaDialog(){
+ if(!nearLobbySofas()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=sofaLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=sofaLines[0];
+ boardDialog.hidden=false;return true;
+}
+// MAP 03: 왼쪽에서 두 번째 문 (잠긴 문)
+const lockedHallDoor={x1:329,y1:170,x2:401,y2:301,approachX:365,approachY:330,range:65};
+const lockedHallDoorLines=['(잠겨있다.)'];
+function nearLockedHallDoor(){
+ if(scene!==3)return false;
+ const bx=player.x*thirdBaseW/MAP_W,by=player.y*thirdBaseH/MAP_H;
+ return Math.hypot(bx-lockedHallDoor.approachX,by-lockedHallDoor.approachY)<=lockedHallDoor.range;
+}
+function startLockedHallDoorDialog(){
+ if(!nearLockedHallDoor()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=lockedHallDoorLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=lockedHallDoorLines[0];
+ boardDialog.hidden=false;return true;
+}
+// MAP 03: 작업복 수납장
+const workwearLocker={x1:887,y1:176,x2:1005,y2:307,approachX:946,approachY:337,range:75};
+const workwearLockerLines=['(작업복들이 모여있다.)'];
+function nearWorkwearLocker(){
+ if(scene!==3)return false;
+ const bx=player.x*thirdBaseW/MAP_W,by=player.y*thirdBaseH/MAP_H;
+ return Math.hypot(bx-workwearLocker.approachX,by-workwearLocker.approachY)<=workwearLocker.range;
+}
+function startWorkwearLockerDialog(){
+ if(!nearWorkwearLocker()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=workwearLockerLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=workwearLockerLines[0];
+ boardDialog.hidden=false;return true;
+}
+// MAP 03 게시판: MAP 02와 동일한 근무 수칙
+const thirdNoticeBoard={x1:1030,y1:205,x2:1138,y2:280,approachX:1084,approachY:340,range:65};
+function nearThirdNoticeBoard(){
+ if(scene!==3)return false;
+ const bx=player.x*thirdBaseW/MAP_W,by=player.y*thirdBaseH/MAP_H;
+ return Math.hypot(bx-thirdNoticeBoard.approachX,by-thirdNoticeBoard.approachY)<=thirdNoticeBoard.range;
+}
+// MAP 03: 작업소 계단
+const workshopStairs={x1:486,y1:445,x2:615,y2:615,approachX:550,approachY:520,range:75};
+const workshopStairsLines=['(작업소)','(잠겨있다.)'];
+function nearWorkshopStairs(){
+ if(scene!==3)return false;
+ const bx=player.x*thirdBaseW/MAP_W,by=player.y*thirdBaseH/MAP_H;
+ return Math.hypot(bx-workshopStairs.approachX,by-workshopStairs.approachY)<=workshopStairs.range;
+}
+function startWorkshopStairsDialog(){
+ if(!nearWorkshopStairs()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=workshopStairsLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=workshopStairsLines[0];
+ boardDialog.hidden=false;return true;
+}
+// MAP 04 왼쪽 제단과 여성 사진
+const chairmanAltar={x1:43,y1:348,x2:248,y2:550,approachX:300,approachY:465,range:85};
+const chairmanAltarLines=['(기분 나쁜 여자의 사진이다.)','(...어디서 본 것 같기도 하다.)'];
+function nearChairmanAltar(){
+ if(scene!==4)return false;
+ const bx=player.x*chairmanBaseW/MAP_W,by=player.y*chairmanBaseH/MAP_H;
+ return Math.hypot(bx-chairmanAltar.approachX,by-chairmanAltar.approachY)<=chairmanAltar.range;
+}
+function startChairmanAltarDialog(){
+ if(!nearChairmanAltar()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=chairmanAltarLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=chairmanAltarLines[0];
+ boardDialog.hidden=false;return true;
+}
+// MAP 04 왼쪽 책장
+const chairmanBookshelf={x1:82,y1:92,x2:273,y2:348,approachX:180,approachY:348,range:45};
+const chairmanBookshelfLines=['(알 수 없는 책들이 가득하다.)'];
+function nearChairmanBookshelf(){
+ if(scene!==4)return false;
+ const bx=player.x*chairmanBaseW/MAP_W,by=player.y*chairmanBaseH/MAP_H;
+ return Math.hypot(bx-chairmanBookshelf.approachX,by-chairmanBookshelf.approachY)<=chairmanBookshelf.range;
+}
+function startChairmanBookshelfDialog(){
+ if(!nearChairmanBookshelf()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=chairmanBookshelfLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=chairmanBookshelfLines[0];
+ boardDialog.hidden=false;return true;
+}
+// MAP 04 회장 책상
+const chairmanDesk={x1:565,y1:225,x2:975,y2:510,approachX:770,approachY:550,range:105};
+const chairmanDeskLines=['(책상은 깔끔하다.)'];
+function nearChairmanDesk(){
+ if(scene!==4)return false;
+ const bx=player.x*chairmanBaseW/MAP_W,by=player.y*chairmanBaseH/MAP_H;
+ return Math.hypot(bx-chairmanDesk.approachX,by-chairmanDesk.approachY)<=chairmanDesk.range;
+}
+function startChairmanDeskDialog(){
+ if(!nearChairmanDesk()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=chairmanDeskLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=chairmanDeskLines[0];
+ boardDialog.hidden=false;return true;
+}
+const chairmanDrum={x1:1280,y1:190,x2:1470,y2:390,approachX:1360,approachY:432,range:85};
+const chairmanDrumLines=['(방에 북이 왜..?)'];
+function nearChairmanDrum(){
+ if(scene!==4)return false;
+ const bx=player.x*chairmanBaseW/MAP_W,by=player.y*chairmanBaseH/MAP_H;
+ return Math.hypot(bx-chairmanDrum.approachX,by-chairmanDrum.approachY)<=chairmanDrum.range;
+}
+function startChairmanDrumDialog(){
+ if(!nearChairmanDrum()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=chairmanDrumLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=chairmanDrumLines[0];
+ boardDialog.hidden=false;return true;
+}
+const chairmanOldBooks={x1:1288,y1:440,x2:1490,y2:740,approachX:1245,approachY:600,range:90};
+const chairmanOldBooksLines=['(옛날 책들이다.)','(건드리면 찢어질 것 같다..)'];
+function nearChairmanOldBooks(){
+ if(scene!==4)return false;
+ const bx=player.x*chairmanBaseW/MAP_W,by=player.y*chairmanBaseH/MAP_H;
+ return Math.hypot(bx-chairmanOldBooks.approachX,by-chairmanOldBooks.approachY)<=chairmanOldBooks.range;
+}
+function startChairmanOldBooksDialog(){
+ if(!nearChairmanOldBooks()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=chairmanOldBooksLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=chairmanOldBooksLines[0];
+ boardDialog.hidden=false;return true;
+}
+const storageCurtain={x1:660,y1:118,x2:883,y2:340,approachX:770,approachY:374,range:35};
+const storageCurtainLines=['...','(뒤는 벽이다.)'];
+function nearStorageCurtain(){
+ if(scene!==6)return false;
+ const bx=player.x*storageBaseW/MAP_W,by=player.y*storageBaseH/MAP_H;
+ return Math.hypot(bx-storageCurtain.approachX,by-storageCurtain.approachY)<=storageCurtain.range;
+}
+function startStorageCurtainDialog(){
+ if(!nearStorageCurtain()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=storageCurtainLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=storageCurtainLines[0];
+ boardDialog.hidden=false;return true;
+}
+const storageClothes={x1:108,y1:148,x2:305,y2:475,approachX:315,approachY:370,range:32};
+const storageClothesLines=['(무당의 옷인 것 같다.)'];
+function nearStorageClothes(){
+ if(scene!==6)return false;
+ const bx=player.x*storageBaseW/MAP_W,by=player.y*storageBaseH/MAP_H;
+ return Math.hypot(bx-storageClothes.approachX,by-storageClothes.approachY)<=storageClothes.range;
+}
+function startStorageClothesDialog(){
+ if(!nearStorageClothes()||!boardDialog.hidden)return false;
+ clickPath=[];keys.clear();activeBoardLines=storageClothesLines;boardDialogIndex=0;
+ document.getElementById('boardLine').textContent=storageClothesLines[0];
+ boardDialog.hidden=false;return true;
+}
 const boardDialog=document.getElementById('boardDialog');
 function nearNoticeBoard(){
   if(scene!==2)return false;
@@ -889,14 +1093,14 @@ function nearNoticeBoard(){
 function advanceBoardDialog(){
   if(boardDialogIndex<0)return;
   boardDialogIndex++;
-  if(boardDialogIndex>=boardRules.length){
-    boardDialogIndex=-1;boardDialog.hidden=true;return;
+  if(boardDialogIndex>=activeBoardLines.length){
+    boardDialogIndex=-1;activeBoardLines=boardRules;boardDialog.hidden=true;return;
   }
-  document.getElementById('boardLine').textContent=boardRules[boardDialogIndex];
+  document.getElementById('boardLine').textContent=activeBoardLines[boardDialogIndex];
 }
 function startBoardDialog(){
-  if(!nearNoticeBoard()||boardDialogIndex>=0)return false;
-  clickPath=[];keys.clear();boardDialogIndex=0;
+  if(!(nearNoticeBoard()||nearThirdNoticeBoard())||!boardDialog.hidden||boardDialogIndex>=0)return false;
+  clickPath=[];keys.clear();activeBoardLines=boardRules;boardDialogIndex=0;
   document.getElementById('boardLine').textContent=boardRules[0];
   boardDialog.hidden=false;return true;
 }
@@ -907,7 +1111,7 @@ function advanceStorageCardDialog(){
  }else if(storageCardDialogStep===1){
   storageCardDialogStep=2;
   storageCardKeyObtained=true;
-  document.getElementById('boardLine').textContent='(카드키를 획득 했습니다.)';
+  document.getElementById('boardLine').textContent='(카드키를 획득했습니다.)';
   playTrashKeySound();
  }else{
   storageCardDialogStep=-1;boardDialog.hidden=true;
@@ -938,11 +1142,11 @@ function advancePlantDialog(){
 }
 function interactDoor(){
   if(scene===1)return enterDoor();
-  if(scene===2)return startBoardDialog() || (nearMensRoom()?enterMensRoom():(nearElevator()?enterElevator():exitToOutdoor()));
-  if(scene===3)return startStorageDialog() || startChairmanDialog() || returnToSecondFloor();
+  if(scene===2)return startSofaDialog() || startNewspaperDialog() || startFilingCabinetDialog() || startCounterDialog() || startBoardDialog() || (nearMensRoom()?enterMensRoom():(nearElevator()?enterElevator():exitToOutdoor()));
+  if(scene===3)return startWorkshopStairsDialog() || startBoardDialog() || startWorkwearLockerDialog() || startLockedHallDoorDialog() || startStorageDialog() || startChairmanDialog() || returnToSecondFloor();
   if(scene===5)return startTrashDialog() || leaveMensRoom();
-  if(scene===4)return startPlantDialog() || leaveChairmanRoom();
-  if(scene===6)return openStoragePin() || leaveStorageRoom();
+  if(scene===4)return startChairmanOldBooksDialog() || startChairmanDrumDialog() || startChairmanDeskDialog() || startChairmanBookshelfDialog() || startPlantDialog() || startChairmanAltarDialog() || leaveChairmanRoom();
+  if(scene===6)return startStorageClothesDialog() || startStorageCurtainDialog() || openStoragePin() || leaveStorageRoom();
   return false;
 }
 
@@ -1042,6 +1246,24 @@ canvas.addEventListener('pointerdown',e=>{
   }
   if(scene===2){
     const bx=x*indoorBaseW/MAP_W,by=y*indoorBaseH/MAP_H;
+    const sofa=lobbySofas.find(r=>bx>=r.x1&&bx<=r.x2&&by>=r.y1&&by<=r.y2);
+    if(sofa){
+      if(nearLobbySofas())startSofaDialog();
+      else {keys.clear();planClickPath(x,y,(px,py)=>sofaDistance(px*indoorBaseW/MAP_W,py*indoorBaseH/MAP_H,sofa)<=63);}
+      return;
+    }
+    if(bx>=newspaper.x1&&bx<=newspaper.x2&&by>=newspaper.y1&&by<=newspaper.y2){
+      if(nearNewspaper())startNewspaperDialog();else approachClickedDoor(newspaper,indoorBaseW,indoorBaseH,x,y);
+      return;
+    }
+    if(bx>=filingCabinets.x1&&bx<=filingCabinets.x2&&by>=filingCabinets.y1&&by<=filingCabinets.y2){
+      if(nearFilingCabinets())startFilingCabinetDialog();else planClickPath(Math.max(370,Math.min(500,bx))*MAP_W/indoorBaseW,253*MAP_H/indoorBaseH);
+      return;
+    }
+    if(bx>=counter.x1&&bx<=counter.x2&&by>=counter.y1&&by<=counter.y2){
+      if(nearCounter())startCounterDialog();else approachClickedDoor(counter,indoorBaseW,indoorBaseH,x,y);
+      return;
+    }
     if(bx>=mensRoomDoor.x1&&bx<=mensRoomDoor.x2&&by>=mensRoomDoor.y1&&by<=mensRoomDoor.y2){
       if(nearMensRoom()) enterMensRoom(); else approachClickedDoor(mensRoomDoor,indoorBaseW,indoorBaseH,x,y);
       return;
@@ -1057,6 +1279,22 @@ canvas.addEventListener('pointerdown',e=>{
   }
   if(scene===3){
     const bx=x*thirdBaseW/MAP_W,by=y*thirdBaseH/MAP_H;
+    if(bx>=workshopStairs.x1&&bx<=workshopStairs.x2&&by>=workshopStairs.y1&&by<=workshopStairs.y2){
+      if(nearWorkshopStairs())startWorkshopStairsDialog();else approachClickedDoor(workshopStairs,thirdBaseW,thirdBaseH,x,y);
+      return;
+    }
+    if(bx>=thirdNoticeBoard.x1&&bx<=thirdNoticeBoard.x2&&by>=thirdNoticeBoard.y1&&by<=thirdNoticeBoard.y2){
+      if(nearThirdNoticeBoard())startBoardDialog();else approachClickedDoor(thirdNoticeBoard,thirdBaseW,thirdBaseH,x,y);
+      return;
+    }
+    if(bx>=workwearLocker.x1&&bx<=workwearLocker.x2&&by>=workwearLocker.y1&&by<=workwearLocker.y2){
+      if(nearWorkwearLocker())startWorkwearLockerDialog();else approachClickedDoor(workwearLocker,thirdBaseW,thirdBaseH,x,y);
+      return;
+    }
+    if(bx>=lockedHallDoor.x1&&bx<=lockedHallDoor.x2&&by>=lockedHallDoor.y1&&by<=lockedHallDoor.y2){
+      if(nearLockedHallDoor())startLockedHallDoorDialog();else approachClickedDoor(lockedHallDoor,thirdBaseW,thirdBaseH,x,y);
+      return;
+    }
     if(bx>=storageDoor.x1&&bx<=storageDoor.x2&&by>=storageDoor.y1&&by<=storageDoor.y2){if(nearStorageDoor()) startStorageDialog(); else approachClickedDoor(storageDoor,thirdBaseW,thirdBaseH,x,y);return;}
     if(bx>=chairmanDoor.x1&&bx<=chairmanDoor.x2&&by>=chairmanDoor.y1&&by<=chairmanDoor.y2){if(nearChairmanDoor()) startChairmanDialog(); else approachClickedDoor(chairmanDoor,thirdBaseW,thirdBaseH,x,y);return;}
     if(bx>=thirdElevator.x1&&bx<=thirdElevator.x2&&by>=thirdElevator.y1&&by<=thirdElevator.y2){
@@ -1066,12 +1304,40 @@ canvas.addEventListener('pointerdown',e=>{
   }
   if(scene===4){
     const bx=x*chairmanBaseW/MAP_W,by=y*chairmanBaseH/MAP_H;
+    if(bx>=chairmanDrum.x1&&bx<=chairmanDrum.x2&&by>=chairmanDrum.y1&&by<=chairmanDrum.y2){
+      if(nearChairmanDrum())startChairmanDrumDialog();else approachClickedDoor(chairmanDrum,chairmanBaseW,chairmanBaseH,x,y);
+      return;
+    }
+    if(bx>=chairmanOldBooks.x1&&bx<=chairmanOldBooks.x2&&by>=chairmanOldBooks.y1&&by<=chairmanOldBooks.y2){
+      if(nearChairmanOldBooks())startChairmanOldBooksDialog();else approachClickedDoor(chairmanOldBooks,chairmanBaseW,chairmanBaseH,x,y);
+      return;
+    }
+    if(bx>=chairmanDesk.x1&&bx<=chairmanDesk.x2&&by>=chairmanDesk.y1&&by<=chairmanDesk.y2){
+      if(nearChairmanDesk())startChairmanDeskDialog();else approachClickedDoor(chairmanDesk,chairmanBaseW,chairmanBaseH,x,y);
+      return;
+    }
+    if(bx>=chairmanBookshelf.x1&&bx<=chairmanBookshelf.x2&&by>=chairmanBookshelf.y1&&by<=chairmanBookshelf.y2){
+      if(nearChairmanBookshelf())startChairmanBookshelfDialog();else approachClickedDoor(chairmanBookshelf,chairmanBaseW,chairmanBaseH,x,y);
+      return;
+    }
+    if(bx>=chairmanAltar.x1&&bx<=chairmanAltar.x2&&by>=chairmanAltar.y1&&by<=chairmanAltar.y2){
+      if(nearChairmanAltar())startChairmanAltarDialog();else approachClickedDoor(chairmanAltar,chairmanBaseW,chairmanBaseH,x,y);
+      return;
+    }
     if(bx>=chairmanExit.x1&&bx<=chairmanExit.x2&&by>=chairmanExit.y1&&by<=chairmanExit.y2){
       if(nearChairmanExit()) leaveChairmanRoom(); else approachClickedDoor(chairmanExit,chairmanBaseW,chairmanBaseH,x,y);return;
     }
   }
   if(scene===6){
     const bx=x*storageBaseW/MAP_W,by=y*storageBaseH/MAP_H;
+    if(bx>=storageClothes.x1&&bx<=storageClothes.x2&&by>=storageClothes.y1&&by<=storageClothes.y2){
+      if(nearStorageClothes())startStorageClothesDialog();else approachClickedDoor(storageClothes,storageBaseW,storageBaseH,x,y);
+      return;
+    }
+    if(bx>=storageCurtain.x1&&bx<=storageCurtain.x2&&by>=storageCurtain.y1&&by<=storageCurtain.y2){
+      if(nearStorageCurtain())startStorageCurtainDialog();else approachClickedDoor(storageCurtain,storageBaseW,storageBaseH,x,y);
+      return;
+    }
     if(bx>=storagePinDrawer.x1&&bx<=storagePinDrawer.x2&&by>=storagePinDrawer.y1&&by<=storagePinDrawer.y2){if(nearStoragePinDrawer())openStoragePin();return;}
     if(bx>=storageExit.x1&&bx<=storageExit.x2&&by>=storageExit.y1&&by<=storageExit.y2){if(nearStorageExit()) leaveStorageRoom(); else approachClickedDoor(storageExit,storageBaseW,storageBaseH,x,y);return;}
   }
@@ -1194,7 +1460,7 @@ window.gwRestoreState=(state)=>{
  storageKeyObtained=!!state.storageKeyObtained;
  storageDoorOpened=!!state.storageDoorOpened;storageDrawerUnlocked=!!state.storageDrawerUnlocked;storagePinWrongDialog=false;storageCardKeyObtained=!!state.storageCardKeyObtained;storageCardDialogStep=-1;closeStoragePin();storageDialogIndex=-1;storageChoices.hidden=true;
  plantDialogIndex=-1;
- if(typeof chairmanDoorOpened!=='undefined')chairmanDoorOpened=!!state.chairmanDoorOpened;
+ chairmanDoorOpened=!!state.chairmanDoorOpened||id===4||!!state.storageKeyObtained||!!state.storageDoorOpened;
  clickPath=[];keys.clear();spriteTime=0;
  if(typeof boardDialogIndex!=='undefined')boardDialogIndex=-1;
  if(typeof trashDialogIndex!=='undefined')trashDialogIndex=-1;
