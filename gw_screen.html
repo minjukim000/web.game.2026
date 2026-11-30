@@ -1,0 +1,9 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>귀시무담</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}#gw-game-frame{position:absolute;left:50%;top:50%;width:1920px;height:1080px;border:0;transform-origin:center;display:block}</style></head><body><iframe id="gw-game-frame" title="귀시무담" allow="autoplay; fullscreen"></iframe><script>
+window.__gwGameShell=true;
+const frame=document.getElementById('gw-game-frame');
+const pages=['index.html','game1.html','game2.html','game3.html','web_intro.html','web.html','map.html','save.html','esc.html'];
+function fit(){const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;frame.style.transform='translate(-50%,-50%) scale('+Math.min(w/1920,h/1080)+')';}
+window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);fit();
+frame.addEventListener('load',()=>{try{const name=frame.contentWindow.location.pathname.split('/').pop();if(pages.includes(name)){const u=new URL(location.href);u.searchParams.set('page',name);history.replaceState(null,'',u.href);}document.title=frame.contentDocument.title||'귀시무담';frame.contentWindow.focus();}catch(e){}});
+const name=new URLSearchParams(location.search).get('page');frame.src=pages.includes(name)?name:'index.html';
+</script></body></html>
