@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d0e16;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif}canvas{display:block;width:100%;height:100%;image-rendering:auto;touch-action:none}.hud{position:fixed;top:18px;left:18px;padding:12px 15px;border:1px solid #ffffff30;border-radius:12px;background:#0d1020bc;color:#f2e8d8;backdrop-filter:blur(9px);font-size:13px;line-height:1.7;pointer-events:none}.hud strong{font-size:15px}.hud small{color:#bdb9b7}.help{position:fixed;right:18px;top:18px;display:flex;gap:8px}button{border:1px solid #ffffff4a;background:#101524d9;color:#fff;padding:9px 12px;border-radius:9px;cursor:pointer;font:inherit}button:hover{background:#263149}button:focus-visible{outline:2px solid #f5c47a;outline-offset:2px}.notice{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:9px 14px;background:#0e1220e0;border:1px solid #ffffff35;color:#f4e8d7;border-radius:10px;font-size:12px;white-space:nowrap;pointer-events:none}.touch{position:fixed;left:20px;bottom:25px;display:none;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:3px;user-select:none}.touch button{padding:0;font-size:20px;touch-action:none}.touch .up{grid-column:2;grid-row:1}.touch .left{grid-column:1;grid-row:2}.touch .down{grid-column:2;grid-row:2}.touch .right{grid-column:3;grid-row:2}@media(pointer:coarse){.touch{display:grid}.notice{bottom:12px;left:auto;right:14px;transform:none;font-size:10px}.hud{font-size:11px;padding:8px 10px}.help{right:10px;top:10px}.help button{font-size:11px;padding:7px}}
 
-/* game1.html의 chat.png 대화창 구성과 선택지 스타일 */
+/* game1.html의 images/chat.png 대화창 구성과 선택지 스타일 */
 .dialogue-overlay{position:fixed;left:50%;bottom:0;width:min(96vw,1250px);aspect-ratio:2048/684;transform:translate(-50%,8%);z-index:90;display:none;pointer-events:none;font-family:'Galmuri11',monospace;color:#f6f2eb;text-shadow:1px 2px 0 #111}
 .dialogue-overlay.open{display:block;animation:dialogueSlideUp .48s cubic-bezier(.22,1,.36,1) both}
 @keyframes dialogueSlideUp{from{opacity:0;transform:translate(-50%,45%)}to{opacity:1;transform:translate(-50%,8%)}}
@@ -48,8 +48,8 @@
 
 <div class="touch" aria-label="화면 이동 버튼"><button class="up" data-dir="up" aria-label="위로">▲</button><button class="left" data-dir="left" aria-label="왼쪽">◀</button><button class="down" data-dir="down" aria-label="아래">▼</button><button class="right" data-dir="right" aria-label="오른쪽">▶</button></div>
 <div class="dialogue-overlay" id="itemDialogue" role="dialog" aria-modal="true" aria-label="메모 조사 대화창">
- <img class="dialogue-bg" src="chat.png" alt="">
- <img class="dialogue-portrait" src="c_1.png" alt="캐릭터 프로필">
+ <img class="dialogue-bg" src="images/chat.png" alt="">
+ <img class="dialogue-portrait" src="images/c_1.png" alt="캐릭터 프로필">
  <span class="dialogue-speaker">-</span>
  <span class="dialogue-text" id="dialogueText">...
 (메모가 있다.)</span>
@@ -58,20 +58,20 @@
  <button type="button" class="is-selected" id="readMemo"><span class="choice-cursor">▶</span><span>(읽는다.)</span></button>
  <button type="button" id="leaveMemo"><span class="choice-cursor">▶</span><span>(그대로 둔다.)</span></button>
 </div>
-<div class="memo-viewer" id="memoViewer" aria-label="메모 내용" tabindex="-1"><img src="game2_3.png" alt="메모에 적힌 숫자 1221"></div>
+<div class="memo-viewer" id="memoViewer" aria-label="메모 내용" tabindex="-1"><img src="images/game2_3.png" alt="메모에 적힌 숫자 1221"></div>
 <div id="endingFade" aria-hidden="true"></div>
 <div id="endingScreen" aria-live="polite" aria-label="세 번째 엔딩"><div id="endingText"></div></div>
 <script>
 
 'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const image=new Image();image.src='./game2_2.png';
+const image=new Image();image.src='images/game2_2.png';
 const MAP_W=1536,MAP_H=1024;
 const player={x:770,y:718,dir:'up',walk:0,radius:11};
 const spriteFrames={down:[1,2,3,4],left:[5,6,7,8],right:[9,10,11],up:[12,13,14,15]};
 const sprites={};
 for(const [dir,ids] of Object.entries(spriteFrames)){
-  sprites[dir]=ids.map(id=>{const img=new Image();img.src=`./map_c_${id}.png`;return img;});
+  sprites[dir]=ids.map(id=>{const img=new Image();img.src=`images/map_c_${id}.png`;return img;});
 }
 const SPRITE_HEIGHT=195,SPRITE_FPS=9;
 let spriteTime=0,wasMoving=false;
@@ -106,6 +106,7 @@ function showItemDialogue(){
 let memoTimer=null;
 let memoCollected=false;
 let photoDialoguePending=false;
+let photoStage=0;
 let cameraAudioContext=null;
 function playCameraShutter(){
  try{
@@ -115,7 +116,7 @@ function playCameraShutter(){
   if(audio.state==='suspended')audio.resume().catch(()=>{});
   const t=audio.currentTime+.015;
   // 짧은 셔터의 기계음: 클릭 두 번과 미세한 잡음
-  for(const [delay,freq,duration,level] of [[0,1250,.038,.11],[.07,820,.055,.085]]){
+  for(const [delay,freq,duration,level] of [[0,1250,.038,.085],[.07,820,.055,.065]]){
    const osc=audio.createOscillator(),gain=audio.createGain();
    osc.type='square';osc.frequency.setValueAtTime(freq,t+delay);
    osc.frequency.exponentialRampToValueAtTime(freq*.58,t+delay+duration);
@@ -145,7 +146,7 @@ async function playDoorKnocks(delaySeconds=0){
   const master=audio.createDynamicsCompressor();
   master.threshold.value=-14;master.knee.value=10;
   master.ratio.value=5;master.attack.value=0.003;master.release.value=0.18;
-  const volume=audio.createGain();volume.gain.value=0.48;
+  const volume=audio.createGain();volume.gain.value=0.30;
   master.connect(volume);volume.connect(audio.destination);
   const start=audio.currentTime+delaySeconds+0.035;
   [0,0.39,0.78].forEach((delay,i)=>{
@@ -188,7 +189,7 @@ function playChoiceSound(confirm=false){
   osc.type='square';
   osc.frequency.setValueAtTime(confirm?680:900,now);
   osc.frequency.exponentialRampToValueAtTime(confirm?340:510,now+(confirm?.085:.035));
-  gain.gain.setValueAtTime(confirm?.065:.042,now);
+  gain.gain.setValueAtTime(confirm?.07:.06,now);
   gain.gain.exponentialRampToValueAtTime(.0001,now+(confirm?.11:.045));
   osc.connect(gain);gain.connect(audio.destination);
   osc.start(now);osc.stop(now+(confirm?.115:.05));
@@ -246,14 +247,33 @@ leaveButton.addEventListener('click',()=>{
   dialogueOptions.classList.remove('open');
   dialogueText.textContent='(역시 사진만 찍어두자)';
   dialogueEl.classList.add('open');
-  photoDialoguePending=true;
+  photoDialoguePending=true;photoStage=0;
  }else closeItemDialogue();
 });
+function advancePhotoDialogue(){
+ if(!photoDialoguePending||window.gwIsMenuOpen?.())return;
+ if(photoStage===0){
+  sessionStorage.setItem('gwisimu_memo_photo_v1','1');memoCollected=true;
+  playCameraShutter();dialogueText.textContent="('1221' 사진을 얻었다.)";photoStage=1;
+  try{const audio=cameraAudioContext;if(audio){
+   const start=audio.currentTime+.17;
+   [523.25,659.25,783.99,1046.5].forEach((freq,i)=>{
+    const t=start+i*.075,osc=audio.createOscillator(),gain=audio.createGain();
+    osc.type='triangle';osc.frequency.value=freq;
+    gain.gain.setValueAtTime(.09,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.14);
+    osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.15);
+   });
+  }}catch(err){console.warn('아이템 획득 효과음 재생 실패:',err);}
+ }else if(photoStage===1){dialogueText.textContent='(아이템은 esc 창에서 확인 할 수 있습니다.)';photoStage=2;}
+ else if(photoStage===2){dialogueText.textContent='일단 찾을 건 다 찾은 것 같으니까..\n집으로 가볼까..';photoStage=3;}
+ else{photoDialoguePending=false;location.href='web_intro.html';}
+}
 // 독백이 나온 뒤 사용자가 화면을 한 번 더 클릭할 때만 찰칵 소리 재생.
 document.addEventListener('pointerdown',e=>{
- if(!photoDialoguePending||e.button!==0)return;
+ if(!photoDialoguePending||e.button!==0||window.gwIsMenuOpen?.())return;
  e.preventDefault();e.stopImmediatePropagation();
- playCameraShutter();closeItemDialogue();
+ if(window.gwIsMenuOpen?.())return;
+ advancePhotoDialogue();
 },true);
 readButton.addEventListener('click',()=>{
  playChoiceSound(true);
@@ -263,7 +283,7 @@ readButton.addEventListener('click',()=>{
   memoTimer=setTimeout(()=>{
    memoTimer=null;
    if(!dialogueOpen||!memoViewer.classList.contains('open'))return;
-   dialogueText.textContent='2244..';
+   dialogueText.textContent='1221..';
    readButton.querySelector('span:last-child').textContent='챙긴다';
    leaveButton.querySelector('span:last-child').textContent='챙기지 않는다';
    setSelectedChoice(0);
@@ -290,7 +310,7 @@ const keys=new Set();let clickPath=[],zoom=1.15,debug=false,last=0,viewW=0,viewH
 // 작은 창고 맵은 항상 화면 전체에 들어오도록 자동 축소합니다.
 const minZoom=0.85,maxZoom=3.0;
 
-// 좌표는 game2_2.png (1536 × 1024) 기준. 캐릭터의 발 좌표로 판정.
+// 좌표는 images/game2_2.png (1536 × 1024) 기준. 캐릭터의 발 좌표로 판정.
 // 초록색: 이동 가능 영역 / 빨간색: 통과 불가. F3로 확인하며 조정 가능.
 const walkable=[
   [[90,408],[1450,408],[1450,805],[1320,805],[1320,861],[880,861],
@@ -354,7 +374,7 @@ addEventListener('keydown',e=>{
  if(endingStarted){e.preventDefault();return;}
  if(dialogueOpen){
   if(freezerDialogueOpen){if(k==='escape'||k==='enter'||k===' '){e.preventDefault();closeFreezerDialogue();}return;}
-  if(photoDialoguePending&&(k==='enter'||k===' ')){e.preventDefault();playCameraShutter();closeItemDialogue();return;}
+  if(photoDialoguePending){if(k==='escape')return;if(k==='enter'||k===' '){e.preventDefault();if(!e.repeat)advancePhotoDialogue();}return;}
   if(k==='escape'){e.preventDefault();closeItemDialogue();}
   else if(memoViewer.classList.contains('open')&&!dialogueOptions.classList.contains('open')){e.preventDefault();return;}
   else if(dialogueOptions.classList.contains('open')&&(k==='arrowup'||k==='arrowdown')){e.preventDefault();const i=memoButtons.findIndex(b=>b.classList.contains('is-selected'));setSelectedChoice((i+(k==='arrowdown'?1:-1)+2)%2,true);}
@@ -573,7 +593,7 @@ function frame(t){
  if(debug)drawDebug();drawItemSparkle(t);drawClickMarker(t);drawPlayer();ctx.restore();
  requestAnimationFrame(frame);
 }
-image.onerror=()=>{console.warn('game2_2.png 파일을 HTML과 같은 폴더에 넣어주세요');};
+image.onerror=()=>{console.warn('images/game2_2.png 파일을 HTML과 같은 폴더에 넣어주세요');};
 requestAnimationFrame(frame);
 
 </script>

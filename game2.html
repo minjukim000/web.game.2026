@@ -8,7 +8,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden}
-body{background:#000 url('game_1.png') center/contain no-repeat fixed;color:#f6f2eb;font-family:'Galmuri11',monospace;user-select:none;-webkit-user-select:none}
+body{background:#000 url('images/game_1.png') center/contain no-repeat fixed;color:#f6f2eb;font-family:'Galmuri11',monospace;user-select:none;-webkit-user-select:none}
 #ch1-wrap{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #ch1-wrap img{display:block;width:100vw;height:100vh;object-fit:contain;animation:ch1in 1.5s cubic-bezier(.22,1,.36,1) both}
 @keyframes ch1in{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
@@ -47,8 +47,8 @@ body{background:#000 url('game_1.png') center/contain no-repeat fixed;color:#f6f
 </style>
 </head>
 <body>
-<div id="ch1-wrap"><img src="ch1_1.png" alt="편의점 점장 첫 장면"></div>
-<div id="dialogueOverlay" aria-live="polite"><img src="chat.png" alt=""><img id="dialoguePortrait" src="c_2.png" alt="편의점 점장"><span id="dialogueName">편의점 점장</span><span id="dialogueText">감사합니다!</span></div>
+<div id="ch1-wrap"><img src="images/ch1_1.png" alt="편의점 점장 첫 장면"></div>
+<div id="dialogueOverlay" aria-live="polite"><img src="images/chat.png" alt=""><img id="dialoguePortrait" src="images/c_3.png" alt="편의점 점장"><span id="dialogueName">편의점 점장</span><span id="dialogueText">감사합니다!</span></div>
 <div id="investigateChoices" class="hidden" role="group" aria-label="조사 선택">
   <button class="choice-option is-selected" type="button" data-choice="investigate"><span class="choice-cursor">▶</span><span>조사한다</span></button>
   <button class="choice-option" type="button" data-choice="decline"><span class="choice-cursor">▶</span><span>하지 않는다</span></button>
@@ -78,7 +78,7 @@ body{background:#000 url('game_1.png') center/contain no-repeat fixed;color:#f6f
     oscillator.frequency.setValueAtTime(950,now);
     oscillator.frequency.exponentialRampToValueAtTime(380,now+0.025);
     gain.gain.setValueAtTime(0.0001,now);
-    gain.gain.exponentialRampToValueAtTime(0.055,now+0.003);
+    gain.gain.exponentialRampToValueAtTime(0.045,now+0.003);
     gain.gain.exponentialRampToValueAtTime(0.0001,now+0.052);
     oscillator.connect(gain).connect(audioContext.destination);
     oscillator.start(now);
@@ -102,7 +102,7 @@ body{background:#000 url('game_1.png') center/contain no-repeat fixed;color:#f6f
     if(step!==2)return;
     if(revealTimer!==null){clearTimeout(revealTimer);revealTimer=null;}
     stopClock();
-    portrait.classList.add('hidden');
+    portrait.src='images/c_1.png'; portrait.alt='주인공'; portrait.classList.remove('hidden');
     document.getElementById('dialogueName').textContent='-';
     document.getElementById('dialogueText').textContent='아무도 없는 김에 조사나 더 해볼까..';
     dialogue.classList.remove('hidden');
@@ -137,7 +137,7 @@ body{background:#000 url('game_1.png') center/contain no-repeat fixed;color:#f6f
     const osc=audioContext.createOscillator(),gain=audioContext.createGain();
     osc.type='square';osc.frequency.setValueAtTime(900,now);
     osc.frequency.exponentialRampToValueAtTime(510,now+.035);
-    gain.gain.setValueAtTime(.085,now);
+    gain.gain.setValueAtTime(.06,now);
     gain.gain.exponentialRampToValueAtTime(.001,now+.045);
     osc.connect(gain);gain.connect(audioContext.destination);
     osc.start(now);osc.stop(now+.05);
@@ -171,7 +171,7 @@ body{background:#000 url('game_1.png') center/contain no-repeat fixed;color:#f6f
     const start=audioContext.currentTime+.12;
     for(let i=0;i<5;i++){
       const t=start+i*.39;
-      for(const [frequency,level,duration,offset] of [[115,.20,.15,0],[690,.065,.055,.035]]){
+      for(const [frequency,level,duration,offset] of [[115,.12,.15,0],[690,.045,.055,.035]]){
         const osc=audioContext.createOscillator();
         const gain=audioContext.createGain();
         osc.type=frequency<200?'triangle':'square';
@@ -195,7 +195,7 @@ body{background:#000 url('game_1.png') center/contain no-repeat fixed;color:#f6f
     investigationFade.classList.add('active');
     // 화면이 완전히 검어진 뒤 배경을 바꾸고 잠시 어둠을 유지합니다.
     window.setTimeout(()=>{
-      document.body.style.backgroundImage="url('game2_1.png')";
+      document.body.style.backgroundImage="url('images/game2_1.png')";
       document.body.style.backgroundPosition='center';
       document.body.style.backgroundSize='contain';
       document.body.style.backgroundRepeat='no-repeat';
@@ -209,7 +209,7 @@ body{background:#000 url('game_1.png') center/contain no-repeat fixed;color:#f6f
         // 배경이 드러난 뒤 잠시 기다렸다가 첫 창고 독백을 표시합니다.
         warehouseDialogueTimer=window.setTimeout(()=>{
           if(step!==5)return;
-          portrait.classList.add('hidden');
+          portrait.src='images/c_1.png'; portrait.alt='주인공'; portrait.classList.remove('hidden');
           document.getElementById('dialogueName').textContent='-';
           document.getElementById('dialogueText').textContent='(수상해 보이는 창고가 있다.)';
           dialogue.classList.remove('hidden');

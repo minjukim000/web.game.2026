@@ -425,12 +425,12 @@
   </div>
 
   <!-- 이후 게임 화면 -->
-  <div id="gameScreen"><div id="mapStage"><img id="gameMap" src="game1_1.png" alt="기자 사무실 게임 맵"><img id="characterAlert" src="game_icon2.png" alt="캐릭터 알림 아이콘"><svg id="storeDoorOverlay" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet" aria-label="편의점 출입문"><polygon id="storeDoorHit" points="1057,435 1335,435 1335,881 1057,881" tabindex="0" role="button" aria-label="편의점 문"></polygon></svg></div></div>
+  <div id="gameScreen"><div id="mapStage"><img id="gameMap" src="images/game1_1.png" alt="기자 사무실 게임 맵"><img id="characterAlert" src="images/game_icon2.png" alt="캐릭터 알림 아이콘"><svg id="storeDoorOverlay" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet" aria-label="편의점 출입문"><polygon id="storeDoorHit" points="1057,435 1335,435 1335,881 1057,881" tabindex="0" role="button" aria-label="편의점 문"></polygon></svg></div></div>
   <canvas id="storeInterior" aria-label="GX 편의점 내부 이동 맵"></canvas><div id="storeInteriorHelp">GX 편의점 · 이동 WASD / 방향키 · 조사 E · 충돌 F3</div>
-  <div id="dialogueOverlay" aria-live="polite"><img src="chat.png" alt=""><img id="dialoguePortrait" src="c_1.png" alt="캐릭터 프로필"><span id="dialogueName">-</span><span id="dialogueText">제보인가?</span></div>
+  <div id="dialogueOverlay" aria-live="polite"><img src="images/chat.png" alt=""><img id="dialoguePortrait" src="images/c_1.png" alt="캐릭터 프로필"><span id="dialogueName">-</span><span id="dialogueText">제보인가?</span></div>
 
   <div id="messagePopup" role="dialog" aria-label="익명 메신저 팝업">
-    <img src="game1_5.png" alt="익명에게서 도착한 메시지">
+    <img src="images/game1_5.png" alt="익명에게서 도착한 메시지">
     <div id="popupDragHandle" aria-label="채팅창 이동 영역"></div>
     <button id="messageFakeLink" type="button" aria-label="메시지 링크 열기">https://adfea..</button>
   </div>
@@ -438,9 +438,9 @@
   <div id="cutsceneFade" aria-hidden="true"></div>
   <div id="cutscene" aria-label="이동 장면">
     <div class="cut-row">
-      <div class="cut-slot"><img src="cut1.png" alt="첫 번째 컷"></div>
-      <div class="cut-slot"><img src="cut2.png" alt="두 번째 컷"></div>
-      <div class="cut-slot"><img src="cut3.png" alt="세 번째 컷"></div>
+      <div class="cut-slot"><img src="images/cut1.png" alt="첫 번째 컷"></div>
+      <div class="cut-slot"><img src="images/cut2.png" alt="두 번째 컷"></div>
+      <div class="cut-slot"><img src="images/cut3.png" alt="세 번째 컷"></div>
     </div>
   </div>
   <div id="blackFade" aria-hidden="true"></div>
@@ -629,7 +629,7 @@
 
       // 효과음 볼륨
       gain.gain.setValueAtTime(
-        0.035,
+        0.14,
         now
       );
 
@@ -772,7 +772,7 @@
       setTimeout(() => {
         const gameMap = document.getElementById('gameMap');
         document.getElementById('mapStage').classList.add('scene-two');
-        gameMap.src = 'game1_2.png';
+        gameMap.src = 'images/game1_2.png';
         document.getElementById('characterAlert').classList.remove('visible');
         // 두 번째 배경이 나타난 후 1초 뒤 대화창 표시
         setTimeout(() => {
@@ -863,7 +863,7 @@
     });
     // 링크는 외부 사이트로 연결하지 않고, 지정한 게임 배경 이미지만 바꿈.
     // 실제 다음 장면 파일명으로 바꾸면 됨.
-    const LINK_NEXT_SCENE_IMAGE = 'game1_6.png';
+    const LINK_NEXT_SCENE_IMAGE = 'images/game1_6.png';
     document.getElementById('messageFakeLink').addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
@@ -940,7 +940,7 @@
       osc.type = 'square';
       osc.frequency.setValueAtTime(900, now);
       osc.frequency.exponentialRampToValueAtTime(510, now + 0.035);
-      gain.gain.setValueAtTime(0.085, now);
+      gain.gain.setValueAtTime(0.10, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
       osc.connect(gain);
       gain.connect(masterGain);
@@ -976,7 +976,7 @@
           const stage = document.getElementById('mapStage');
           stage.classList.remove('scene-two', 'scene-three', 'scene-four', 'scene-zoom-in');
           const map = document.getElementById('gameMap');
-          map.src = 'game1_1.png';
+          map.src = 'images/game1_1.png';
           map.alt = '첫 번째 게임 배경';
           document.getElementById('blackFade').classList.remove('active');
           // 이전 대화/선택 장면이 다시 실행되지 않도록 상태를 고정.
@@ -1105,13 +1105,13 @@
     // GX 편의점 내부: map.html의 방향별 스프라이트/발 기준 충돌 방식을 사용.
     const interiorCanvas = document.getElementById('storeInterior');
     const interiorCtx = interiorCanvas.getContext('2d');
-    const interiorImage = new Image(); interiorImage.src = 'game1_8.png';
+    const interiorImage = new Image(); interiorImage.src = 'images/game1_8.png';
     const interiorFrames = {down:[1,2,3,4],left:[5,6,7,8],right:[9,10,11],up:[12,13,14,15]};
     const interiorSprites = Object.fromEntries(Object.entries(interiorFrames).map(([dir, ids]) =>
-      [dir, ids.map(id => {const img = new Image(); img.src = `map_c_${id}.png`; return img;})]));
+      [dir, ids.map(id => {const img = new Image(); img.src = `images/map_c_${id}.png`; return img;})]));
     const interiorPlayer = {x:720,y:710,dir:'up',walk:0,radius:11};
-    // 계산대 오른쪽 통로에 서 있는 조사 대상 캐릭터 (첨부된 map_c2.png).
-    const storeNpcImage = new Image(); storeNpcImage.src = 'map_c2.png';
+    // 계산대 오른쪽 통로에 서 있는 조사 대상 캐릭터 (첨부된 images/map_c2.png).
+    const storeNpcImage = new Image(); storeNpcImage.src = 'images/map_c2.png';
     const storeNpc = {x:1289, y:435, height:124};
     const storeNpcCollision = [1259, 410, 61, 43]; // 발 주변 충돌 판정 / F3 노란색
 
@@ -1246,7 +1246,7 @@
     const npcHelpChoiceMenu=document.getElementById('npcHelpChoiceMenu');
     const npcHelpButtons=[...npcHelpChoiceMenu.querySelectorAll('.choice-option')];
     function setNpcLine(speaker,text){
-      document.getElementById('dialoguePortrait').src=speaker==='편의점 점장'?'c_2.png':'c_1.png';
+      document.getElementById('dialoguePortrait').src=speaker==='편의점 점장'?'images/c_3.png':'images/c_1.png';
       document.getElementById('dialogueName').textContent=speaker;
       document.getElementById('dialogueText').textContent=text;
     }
@@ -1260,7 +1260,11 @@
     }
     function advanceNpcDialogue(){
       if(!npcDialogueOpen)return;
-      if(npcDialogueStep===0){
+      if(npcDialogueStep===6){
+        npcDialogueStep=7;
+        setNpcLine('편의점 점장','이 시간에는 사람 없을 시간이라 자리만 지켜주시면 돼요!');
+        showNpcHelpChoices();
+      } else if(npcDialogueStep===0){
         npcDialogueStep=1;
         setNpcLine('-','(어쩌지?)');
         showNpcChoices();
@@ -1281,16 +1285,19 @@
       npcAnswer=button.dataset.answer;
       npcChoiceMenu.classList.remove('visible');
       if(npcAnswer==='yes'){
-        window.location.href='game2.html';
+        npcDialogueStep=6;
+        npcHelpButtons.forEach(button=>button.lastElementChild.textContent='알겠습니다.');
+        setNpcLine('편의점 점장','시간 맞춰서 오셨네요!');
       } else {
         npcDialogueStep=2;
+        npcHelpButtons.forEach(button=>button.lastElementChild.textContent=button.dataset.help==='accept'?'한다':'안 한다');
         setNpcLine('편의점 점장','아.. 그러신가요?');
       }
     }
     function selectNpcHelp(button){
       initAudio();playChoiceTick();
       npcHelpChoiceMenu.classList.remove('visible');
-      if(button.dataset.help==='accept') {
+      if(npcAnswer==='yes' || button.dataset.help==='accept') {
         window.location.href='game2.html';
       } else {
         npcDialogueStep=5;
@@ -1340,7 +1347,7 @@
       if(npcDialogueOpen || !nearStoreNpc())return false;
       interiorKeys.clear();npcDialogueOpen=true;npcDialogueStep=0;npcAnswer=null;
       npcChoiceMenu.classList.remove('visible');npcHelpChoiceMenu.classList.remove('visible');
-      document.getElementById('dialoguePortrait').src='c_2.png';
+      document.getElementById('dialoguePortrait').src='images/c_3.png';
       document.getElementById('dialogueName').textContent='편의점 점장';
       document.getElementById('dialogueText').textContent='오늘 알바 면접 보러 오신 분인가요?';
       const box=document.getElementById('dialogueOverlay');
@@ -1359,7 +1366,7 @@
     function inspectShelf(){
       if(shelfDialogueOpen || !nearInspectableShelf())return;
       interiorKeys.clear();shelfDialogueOpen=true;
-      document.getElementById('dialoguePortrait').src='c_1.png';
+      document.getElementById('dialoguePortrait').src='images/c_1.png';
       document.getElementById('dialogueName').textContent='-';
       document.getElementById('dialogueText').textContent='(SNS에서 봤던 과자들이 쌓여있다...)';
       const box=document.getElementById('dialogueOverlay');
@@ -1436,24 +1443,26 @@
     // 실제 이동 중에만 재생하는 짧은 구두 발소리 (기존 음량 조절과 연동).
     let interiorFootstepClock=0;
     let interiorFootstepIndex=0;
+    let interiorFootstepBuffer=null;
     function playInteriorFootstep(){
       initAudio();
       if(!audioContext || !masterGain || volume <= 0)return;
       const now=audioContext.currentTime;
       const duration=.105;
-      const buffer=audioContext.createBuffer(1,Math.ceil(audioContext.sampleRate*duration),audioContext.sampleRate);
+      const buffer=interiorFootstepBuffer || audioContext.createBuffer(1,Math.ceil(audioContext.sampleRate*duration),audioContext.sampleRate);
       const data=buffer.getChannelData(0);
       // 짧은 저음 충격 + 마찰음으로 딱딱한 매장 바닥의 발소리를 표현.
-      for(let i=0;i<data.length;i++){
+      if(!interiorFootstepBuffer) for(let i=0;i<data.length;i++){
         const t=i/audioContext.sampleRate;
         const impact=Math.exp(-t*48)*Math.sin(2*Math.PI*(105-25*t)*t);
         const scrape=(Math.random()*2-1)*Math.exp(-t*37);
         data[i]=impact*.48+scrape*.19;
       }
+      interiorFootstepBuffer=buffer;
       const source=audioContext.createBufferSource();source.buffer=buffer;
       const filter=audioContext.createBiquadFilter();filter.type='lowpass';filter.frequency.value=720;
       const gain=audioContext.createGain();
-      gain.gain.value=interiorFootstepIndex++%2===0?.17:.14;
+      gain.gain.value=interiorFootstepIndex++%2===0?.22:.18;
       source.connect(filter);filter.connect(gain);gain.connect(masterGain);
       source.start(now);source.stop(now+duration);
     }
@@ -1535,12 +1544,10 @@
       }else{
         interiorFootstepClock=0;
       }
-      // 움직이는 동안 안내를 숨기고, 마지막 이동 후 10초가 지나면 다시 표시.
+      // 첫 이동 이후 안내를 다시 표시하지 않음.
       if(interiorMoving){
         interiorLastMovementAt=t;
         if (interiorHelp.classList.contains('active')) interiorHelp.classList.remove('active');
-      } else if(t-interiorLastMovementAt>=10000){
-        if (!interiorHelp.classList.contains('active')) interiorHelp.classList.add('active');
       }
       const dpr=Math.min(window.devicePixelRatio||1,2);
       const cw=window.innerWidth,ch=window.innerHeight;
@@ -1595,7 +1602,7 @@
       const stage = document.getElementById('mapStage');
       stage.classList.remove('scene-two', 'scene-three', 'scene-four', 'scene-zoom-in');
       stage.classList.add('scene-store');
-      map.src = 'game1_7.png';
+      map.src = 'images/game1_7.png';
       map.alt = 'GX 편의점 외관';
       storeDoorScene = true;
       storeDoorDialogueVisible = true;
@@ -1701,7 +1708,7 @@
             stage.classList.remove('scene-two');
             stage.classList.add('scene-three');
             const map = document.getElementById('gameMap');
-            map.src = 'game1_3.png';
+            map.src = 'images/game1_3.png';
             map.alt = '메신저 대화 화면';
             document.getElementById('dialogueName').textContent = '-';
             document.getElementById('dialogueText').textContent = '(일단 메시지 알람을 클릭하자)';
@@ -1726,7 +1733,7 @@
             stage.classList.remove('scene-three');
             stage.classList.add('scene-four');
             const map = document.getElementById('gameMap');
-            map.src = 'game1_4.png';
+            map.src = 'images/game1_4.png';
             map.alt = '다음 게임 화면';
             // 별도의 터치 없이 game1_4 위에 채팅 팝업 자동 표시
             showMessagePopup();

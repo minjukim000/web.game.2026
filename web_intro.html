@@ -68,7 +68,7 @@ main{min-height:100dvh;display:flex;align-items:center;justify-content:center;te
 
   
 <main><div><div><span id="text"></span><span id="cursor"></span></div><p id="guide">화면을 클릭해주세요.</p></div></main>
-<div id="room"><div id="roomStage"><img src="web.png" alt="밤의 원룸"><img id="headIcon" src="game_icon1.png" alt="캐릭터 머리 위 알림"></div></div>
+<div id="room"><div id="roomStage"><img src="images/web.png" alt="밤의 원룸"><img id="headIcon" src="images/game_icon1.png" alt="캐릭터 머리 위 알림"></div></div>
 <div id="soundNote">소리가 들리지 않으면 화면을 한 번 클릭해주세요.</div>
 <script>
 'use strict';
@@ -133,7 +133,7 @@ function typingSound(){
   }
   const now=ctx.currentTime,source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
   source.buffer=noiseBuffer;filter.type='bandpass';filter.frequency.value=1600+Math.random()*400;filter.Q.value=.8;
-  gain.gain.setValueAtTime(.035,now);gain.gain.exponentialRampToValueAtTime(.001,now+.025);
+  gain.gain.setValueAtTime(.14,now);gain.gain.exponentialRampToValueAtTime(.001,now+.025);
   source.connect(filter);filter.connect(gain);gain.connect(masterGain);
   source.start(now);source.stop(now+.025);
 }

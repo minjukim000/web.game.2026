@@ -69,7 +69,7 @@
     justify-content:flex-end;
     text-align:center;
     padding:70px 6vw 120px 6vw;
-    background:#e9ebee url("w_ve.png") center/cover no-repeat fixed;
+    background:#e9ebee url("images/w_ve.png") center/cover no-repeat fixed;
     position:relative;
   }
   .hero > * { position:relative; z-index:1; color:#fff; text-shadow:1px 1px 2px rgba(0,0,0,0.7); }
@@ -1197,7 +1197,7 @@ body.gw-window-minimized #gw-os-taskbar{visibility:visible!important;pointer-eve
 
 /* ===== 기존 스타일 2 ===== */
 
-/* game1.html의 chat.png 대화창 이미지와 같은 좌표에 텍스트 배치 */
+/* game1.html의 images/chat.png 대화창 이미지와 같은 좌표에 텍스트 배치 */
 #investigation-dialogue{position:fixed;z-index:9000;left:50%;bottom:0;width:min(96vw,1250px);aspect-ratio:2048 / 684;transform:translate(-50%,8%);display:none;cursor:pointer;border:0;background:transparent;box-shadow:none;padding:0;font-family:"Galmuri11",monospace!important;color:#f6f2eb;text-shadow:1px 2px 0 #111;image-rendering:pixelated}
 #investigation-dialogue.dialogue-visible{display:block!important;animation:jobDialogueSlideUp .48s cubic-bezier(.22,1,.36,1) both}
 @keyframes jobDialogueSlideUp{from{opacity:0;transform:translate(-50%,45%)}to{opacity:1;transform:translate(-50%,8%)}}
@@ -1586,12 +1586,12 @@ body.gw-desktop-active.gw-company-open.gw-window-maximized > .retro-browser-top 
 <section class="story-section">
 <div class="story-container">
 <div class="story-img">
-<img alt="Campus building" src="w_v1.png"/>
+<img alt="Campus building" src="images/w_v1.png"/>
 </div>
 <div class="story-content">
 <span class="story-badge">COMPANY · SINCE 2026</span>
 <h2 class="story-title">밤이 깊어져도 시장은 멈추지 않습니다.<br/>우리는 그 흐름을 책임집니다.</h2>
-<p class="story-desc">귀시무담 컴퍼니는 은밀하고 거대한 밤의 거래 속에서 끊임없는 물류와 생산을 이어갑니다. 멈추지 않는 어둠의 흐름 속에서 가장 신속하고 정확한 가치를 전달하며 진정한 심야 시장의 중심을 만들어갑니다.</p>
+<p class="story-desc">귀시무담 컴퍼니는 체계적인 생산 관리와 물류 네트워크를 기반으로 안정적인 유통 서비스를 제공합니다. 고객과 협력사의 신뢰를 바탕으로 지속 가능한 성장을 추구합니다.</p>
 <a class="story-btn" href="#company-intro" id="internal-brochure-link">회사 브로슈어 →</a>
 </div>
 </div>
@@ -1643,23 +1643,23 @@ body.gw-desktop-active.gw-company-open.gw-window-maximized > .retro-browser-top 
 <span class="tab" data-filter="공지">공지</span>
 <span class="tab" data-filter="모집">모집</span>
 </div>
-<div class="calendar-more"><a href="news.html">View More +</a></div>
+
 </div>
 <ul class="notice-list" id="notice-list">
-<li class="notice-item" data-category="공지" data-content="안녕하세요, 귀시무담 컴퍼니 경영지원팀입니다.&lt;br&gt;&lt;br&gt;임직원 여러분의 밤낮없는 헌신과 빠른 납품 덕분에 금년도 상반기 생산 목표를 150% 초과 달성하였습니다. 이에 따라 전 사원 특별 야식 쿠폰 및 부적 보너스가 지급될 예정입니다.&lt;br&gt;&lt;br&gt;앞으로도 '더 많이 더 빠르게'라는 사훈에 걸맞은 생산 역량을 보여주시길 바랍니다." data-date="2026.08.20" data-title="[공지] 귀시무담 컴퍼니 상반기 생산 목표 초과 달성 안내">
+<li class="notice-item" data-category="공지" data-content="안녕하세요, 귀시무담 컴퍼니 경영지원팀입니다.&lt;br&gt;&lt;br&gt;임직원 여러분의 노력으로 금년도 상반기 생산 실적이 목표 대비 150%를 달성하였습니다. 이에 따라 임직원 대상 성과급 및 복지 포인트가 지급될 예정입니다.&lt;br&gt;&lt;br&gt;앞으로도 '더 많이 더 빠르게'라는 사훈에 걸맞은 생산 역량을 보여주시길 바랍니다." data-date="2026.08.20" data-title="[공지] 귀시무담 컴퍼니 상반기 생산 목표 초과 달성 안내">
 <div class="notice-title">[공지] 귀시무담 컴퍼니 상반기 생산 목표 초과 달성 안내</div>
 <div class="notice-meta">2026.08.20 | 공지</div>
 </li>
-<li class="notice-item" data-category="모집" data-content="안녕하세요, 귀시무담 컴퍼니 인사관리부입니다.&lt;br&gt;&lt;br&gt;당사와 함께 야간 물류 및 혼령 분류 작업을 수행할 신규 인재를 모집합니다. 밤눈이 밝고 심신이 강건하신 분들의 많은 지원 바랍니다.&lt;br&gt;&lt;br&gt;[모집 안내]&lt;br&gt;- 담당 업무: 야간 영혼 분류 및 고속 납품 포장&lt;br&gt;- 근무 시간: 해질녘부터 동틀 녘까지 (자율 연장 가능)&lt;br&gt;- 지원 방법: 채용공고 페이지에서 상세 내용 확인" data-date="2026.06.05" data-title="[모집] 야간 작업 및 혼령 관리 특별 인력 공개 채용 안내">
-<div class="notice-title">[모집] 야간 작업 및 혼령 관리 특별 인력 공개 채용 안내</div>
+<li class="notice-item" data-category="모집" data-content="안녕하세요, 귀시무담 컴퍼니 인사관리부입니다.&lt;br&gt;&lt;br&gt;당사와 함께 야간 물류센터 운영 및 상품 분류 업무를 수행할 인재를 모집합니다. 책임감과 협업 역량을 갖춘 분들의 많은 지원 바랍니다.&lt;br&gt;&lt;br&gt;[모집 안내]&lt;br&gt;- 담당 업무: 상품 분류 및 출고 포장&lt;br&gt;- 근무 시간: 18:00~06:00 (교대 근무, 휴게시간 별도)&lt;br&gt;- 지원 방법: 채용공고 페이지에서 상세 내용 확인" data-date="2026.06.05" data-title="[모집] 야간 물류센터 운영 담당자 공개 채용 안내">
+<div class="notice-title">[모집] 야간 물류센터 운영 담당자 공개 채용 안내</div>
 <div class="notice-meta">2026.06.05 | 모집</div>
 </li>
-<li class="notice-item" data-category="공지" data-content="안녕하세요, 귀시무담 컴퍼니 보안관리실입니다.&lt;br&gt;&lt;br&gt;원활한 야간 작업 환경 조성과 악귀 침입 방지를 위해 사내 보안 시스템 및 보안등 정기 점검을 실시합니다.&lt;br&gt;&lt;br&gt;점검 시간 동안 사내 이동 시 반드시 개인용 부적을 패용해 주시기 바랍니다. 협조해 주셔서 감사합니다." data-date="2026.05.22" data-title="[안내] 사내 보안 및 야간 보안등 점검 시간 안내">
+<li class="notice-item" data-category="공지" data-content="안녕하세요, 귀시무담 컴퍼니 보안관리실입니다.&lt;br&gt;&lt;br&gt;원활한 야간 작업 환경 조성과 외부인 무단 출입 방지를 위해 사내 보안 시스템 및 보안등 정기 점검을 실시합니다.&lt;br&gt;&lt;br&gt;점검 시간 동안 사내 이동 시 반드시 사원증을 패용해 주시기 바랍니다. 협조해 주셔서 감사합니다." data-date="2026.05.22" data-title="[안내] 사내 보안 및 야간 보안등 점검 시간 안내">
 <div class="notice-title">[안내] 사내 보안 및 야간 보안등 점검 시간 안내</div>
 <div class="notice-meta">2026.05.22 | 공지</div>
 </li>
-<li class="notice-item" data-category="모집" data-content="귀시무담 컴퍼니 임직원 여러분의 취미 생활과 영혼 정화를 위한 사내 동호회 및 부적 제작 봉사단을 공개 모집합니다.&lt;br&gt;&lt;br&gt;활동 우수자에게는 특별 포상 휴가가 주어지니 많은 참여 바랍니다." data-date="2026.05.17" data-title="2026학년도 사내 동호회 및 부적 제작 봉사단 모집">
-<div class="notice-title">2026학년도 사내 동호회 및 부적 제작 봉사단 모집</div>
+<li class="notice-item" data-category="모집" data-content="귀시무담 컴퍼니 임직원 여러분의 여가 활동과 사회공헌을 위한 사내 동호회 및 지역사회 봉사단을 공개 모집합니다.&lt;br&gt;&lt;br&gt;활동 우수자에게는 특별 포상 휴가가 주어지니 많은 참여 바랍니다." data-date="2026.05.17" data-title="2026년 사내 동호회 및 지역사회 봉사단 모집">
+<div class="notice-title">2026년 사내 동호회 및 지역사회 봉사단 모집</div>
 <div class="notice-meta">2026.05.17 | 모집</div>
 </li>
 </ul>
@@ -1692,13 +1692,13 @@ body.gw-desktop-active.gw-company-open.gw-window-maximized > .retro-browser-top 
 <div class="hire-preview-list">
 <article class="hire-item">
 <div class="hire-item-top"><span class="hire-status closed">모집 종료</span><span class="hire-dept">야간운영부 · 정규직</span></div>
-<h3>야간 작업 및 혼령 관리 특별 인력</h3>
-<p>야간 현장 운영과 혼령 분류 업무를 담당할 인력을 모집합니다.</p>
+<h3>야간 물류센터 운영 담당자</h3>
+<p>야간 현장 운영과 상품 분류 업무를 담당할 인력을 모집합니다.</p>
 <div class="hire-meta">야간 교대 근무 · 현장 근무 · 모집 종료</div>
 </article>
 <article class="hire-item">
-<div class="hire-item-top"><span class="hire-status closed">모집 종료</span><span class="hire-dept">혼령관리부 · 계약직</span></div>
-<h3>혼령 기록 및 문서 관리 담당자</h3>
+<div class="hire-item-top"><span class="hire-status closed">모집 종료</span><span class="hire-dept">경영지원부 · 계약직</span></div>
+<h3>업무 기록 및 문서 관리 담당자</h3>
 <p>인계 기록과 분류 문서 정리 및 부서별 자료 요청 대응 업무입니다.</p>
 <div class="hire-meta">주간 근무 · 본사 사무실</div>
 </article>
@@ -1731,14 +1731,14 @@ body.gw-desktop-active.gw-company-open.gw-window-maximized > .retro-browser-top 
 <div class="board-item-content">
 <div class="board-item-title">근무 시간과 휴일은 어떻게 되나요?</div>
 <div class="board-item-meta">2026.06.05 20:07  |  익명</div>
-<div class="board-answer">당사는 유연한 자율 근무제를 시행합니다. 일이 끝나는 시간에 퇴근하시면 되며, 악귀는 밤에 활동하므로 자연스럽게 밤 중심의 유연한 생활이 가능합니다.</div>
+<div class="board-answer">근무 시간은 직무와 사업장에 따라 다르며, 야간 운영 부서는 교대 근무제를 시행합니다. 휴일과 연차휴가는 관련 법령 및 사내 규정에 따라 운영됩니다.</div>
 </div>
 </li>
 <li class="board-item" data-password="1234">
 <div class="board-item-content">
 <div class="board-item-title">급여와 복지는 어떻게 되나요?</div>
 <div class="board-item-meta">2026.05.22 14:15  |  익명</div>
-<div class="board-answer">급여는 성장과 경험이라는 최고의 보상으로 지급되며, 식사(야식)·숙소(작업장)·동료(악귀)의 따뜻한 동행이 제공됩니다.</div>
+<div class="board-answer">급여는 직무와 경력에 따라 협의하며, 4대 보험, 식사 지원, 건강검진 및 경조사 지원 등의 복리후생 제도를 운영합니다.</div>
 </div>
 </li>
 <li class="board-item board-item-hidden">
@@ -1860,17 +1860,17 @@ body{background:#f9f8f4!important;color:#292b2b!important}
   &lt;div class=&quot;toolbar&quot;&gt;
     &lt;div class=&quot;search-wrap&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;⌕&lt;/span&gt;&lt;input id=&quot;job-search&quot; type=&quot;search&quot; placeholder=&quot;직무명, 담당 업무, 키워드 검색&quot; aria-label=&quot;채용공고 검색&quot;&gt;&lt;/div&gt;
     &lt;select id=&quot;type-filter&quot; aria-label=&quot;고용 형태 필터&quot;&gt;&lt;option value=&quot;all&quot;&gt;전체 고용 형태&lt;/option&gt;&lt;option value=&quot;정규직&quot;&gt;정규직&lt;/option&gt;&lt;option value=&quot;계약직&quot;&gt;계약직&lt;/option&gt;&lt;option value=&quot;기간제&quot;&gt;기간제&lt;/option&gt;&lt;/select&gt;
-    &lt;select id=&quot;team-filter&quot; aria-label=&quot;부서 필터&quot;&gt;&lt;option value=&quot;all&quot;&gt;전체 부서&lt;/option&gt;&lt;option value=&quot;야간운영부&quot;&gt;야간운영부&lt;/option&gt;&lt;option value=&quot;혼령관리부&quot;&gt;혼령관리부&lt;/option&gt;&lt;option value=&quot;물류관리부&quot;&gt;물류관리부&lt;/option&gt;&lt;option value=&quot;안전관리부&quot;&gt;안전관리부&lt;/option&gt;&lt;/select&gt;
+    &lt;select id=&quot;team-filter&quot; aria-label=&quot;부서 필터&quot;&gt;&lt;option value=&quot;all&quot;&gt;전체 부서&lt;/option&gt;&lt;option value=&quot;야간운영부&quot;&gt;야간운영부&lt;/option&gt;&lt;option value=&quot;경영지원부&quot;&gt;경영지원부&lt;/option&gt;&lt;option value=&quot;물류관리부&quot;&gt;물류관리부&lt;/option&gt;&lt;option value=&quot;안전관리부&quot;&gt;안전관리부&lt;/option&gt;&lt;/select&gt;
   &lt;/div&gt;
   &lt;div class=&quot;result-line&quot;&gt;&lt;span&gt;채용 목록&lt;/span&gt;&lt;span&gt;&lt;strong id=&quot;result-count&quot;&gt;4&lt;/strong&gt;개의 공고&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;job-list&quot; id=&quot;job-list&quot;&gt;
-    &lt;article class=&quot;job-card is-closed&quot; data-status=&quot;closed&quot; data-title=&quot;야간 작업 및 혼령 관리 특별 인력&quot; data-team=&quot;야간운영부&quot; data-type=&quot;정규직&quot; data-keywords=&quot;야간 혼령 영혼 분류 현장 운영 야간작업&quot;&gt;
-      &lt;div class=&quot;job-top&quot;&gt;&lt;div&gt;&lt;div class=&quot;job-company&quot;&gt;귀시무담 컴퍼니 · 야간운영부&lt;/div&gt;&lt;h3 class=&quot;job-title&quot;&gt;야간 작업 및 혼령 관리 특별 인력&lt;/h3&gt;&lt;div class=&quot;tags&quot;&gt;&lt;span class=&quot;tag status closed&quot;&gt;모집 종료&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;정규직&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;신입·경력&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-      &lt;p class=&quot;job-summary&quot;&gt;야간 현장 운영과 혼령 분류 업무를 담당할 인력을 모집합니다. 어두운 환경에서 침착하게 판단하고 팀과 협력할 수 있는 분을 기다립니다.&lt;/p&gt;
+    &lt;article class=&quot;job-card is-closed&quot; data-status=&quot;closed&quot; data-title=&quot;야간 물류센터 운영 담당자&quot; data-team=&quot;야간운영부&quot; data-type=&quot;정규직&quot; data-keywords=&quot;야간 상품 재고 분류 현장 운영 야간작업&quot;&gt;
+      &lt;div class=&quot;job-top&quot;&gt;&lt;div&gt;&lt;div class=&quot;job-company&quot;&gt;귀시무담 컴퍼니 · 야간운영부&lt;/div&gt;&lt;h3 class=&quot;job-title&quot;&gt;야간 물류센터 운영 담당자&lt;/h3&gt;&lt;div class=&quot;tags&quot;&gt;&lt;span class=&quot;tag status closed&quot;&gt;모집 종료&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;정규직&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;신입·경력&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;p class=&quot;job-summary&quot;&gt;야간 현장 운영과 상품 분류 업무를 담당할 인력을 모집합니다. 어두운 환경에서 침착하게 판단하고 팀과 협력할 수 있는 분을 기다립니다.&lt;/p&gt;
       &lt;div class=&quot;job-bottom&quot;&gt;&lt;div class=&quot;job-meta&quot;&gt;&lt;span&gt;◷ 야간 교대 근무&lt;/span&gt;&lt;span&gt;⌖ 현장 근무&lt;/span&gt;&lt;span&gt;▣ 모집 종료&lt;/span&gt;&lt;/div&gt;&lt;button class=&quot;detail-btn&quot; data-job=&quot;night&quot;&gt;모집 종료 →&lt;/button&gt;&lt;/div&gt;
     &lt;/article&gt;
-    &lt;article class=&quot;job-card is-closed&quot; data-status=&quot;closed&quot; data-title=&quot;혼령 기록 및 문서 관리 담당자&quot; data-team=&quot;혼령관리부&quot; data-type=&quot;계약직&quot; data-keywords=&quot;기록 문서 데이터 정리 혼령 관리 사무&quot;&gt;
-      &lt;div class=&quot;job-top&quot;&gt;&lt;div&gt;&lt;div class=&quot;job-company&quot;&gt;귀시무담 컴퍼니 · 혼령관리부&lt;/div&gt;&lt;h3 class=&quot;job-title&quot;&gt;혼령 기록 및 문서 관리 담당자&lt;/h3&gt;&lt;div class=&quot;tags&quot;&gt;&lt;span class=&quot;tag status closed&quot;&gt;모집 종료&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;계약직&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;경력 우대&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;article class=&quot;job-card is-closed&quot; data-status=&quot;closed&quot; data-title=&quot;업무 기록 및 문서 관리 담당자&quot; data-team=&quot;경영지원부&quot; data-type=&quot;계약직&quot; data-keywords=&quot;기록 문서 데이터 정리 업무 관리 사무&quot;&gt;
+      &lt;div class=&quot;job-top&quot;&gt;&lt;div&gt;&lt;div class=&quot;job-company&quot;&gt;귀시무담 컴퍼니 · 경영지원부&lt;/div&gt;&lt;h3 class=&quot;job-title&quot;&gt;업무 기록 및 문서 관리 담당자&lt;/h3&gt;&lt;div class=&quot;tags&quot;&gt;&lt;span class=&quot;tag status closed&quot;&gt;모집 종료&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;계약직&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;경력 우대&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
       &lt;p class=&quot;job-summary&quot;&gt;인계 기록과 분류 문서를 정확하게 정리하고, 관련 부서의 자료 요청에 대응합니다. 세밀한 문서 관리 능력을 중요하게 생각합니다.&lt;/p&gt;
       &lt;div class=&quot;job-bottom&quot;&gt;&lt;div class=&quot;job-meta&quot;&gt;&lt;span&gt;◷ 주간 근무&lt;/span&gt;&lt;span&gt;⌖ 본사 사무실&lt;/span&gt;&lt;span&gt;▣ 2026.11.30 마감&lt;/span&gt;&lt;/div&gt;&lt;button class=&quot;detail-btn&quot; data-job=&quot;records&quot;&gt;모집 종료 →&lt;/button&gt;&lt;/div&gt;
     &lt;/article&gt;
@@ -1886,7 +1886,7 @@ body{background:#f9f8f4!important;color:#292b2b!important}
     &lt;/article&gt;
   &lt;/div&gt;
   &lt;div class=&quot;empty-state&quot; id=&quot;empty-state&quot;&gt;&lt;strong&gt;검색 결과가 없습니다.&lt;/strong&gt;&lt;span&gt;검색어 또는 필터 조건을 바꿔 다시 확인해 주세요.&lt;/span&gt;&lt;/div&gt;
-  &lt;div class=&quot;notice-box&quot;&gt;&lt;strong&gt;지원 전 확인해 주세요.&lt;/strong&gt;&lt;br&gt;이 페이지는 웹사이트 디자인 시안입니다. 실제 채용 일정, 자격 요건, 지원 이메일 또는 지원서 제출 시스템은 회사의 공식 정보에 맞게 업데이트해야 합니다.&lt;/div&gt;
+  &lt;div class=&quot;notice-box&quot;&gt;&lt;strong&gt;지원 전 확인해 주세요.&lt;/strong&gt;&lt;br&gt;채용 일정 및 전형 절차는 공고별로 상이할 수 있습니다. 지원 전 상세 자격 요건과 접수 기간을 확인해 주시기 바랍니다.&lt;/div&gt;
 &lt;/main&gt;
 &lt;div class=&quot;modal&quot; id=&quot;job-modal&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;modal-title&quot;&gt;&lt;div class=&quot;modal-card&quot;&gt;&lt;button class=&quot;modal-close&quot; id=&quot;modal-close&quot; aria-label=&quot;닫기&quot;&gt;×&lt;/button&gt;&lt;div class=&quot;modal-kicker&quot;&gt;JOB DESCRIPTION&lt;/div&gt;&lt;h2 id=&quot;modal-title&quot;&gt;공고 상세&lt;/h2&gt;&lt;div class=&quot;tags&quot; id=&quot;modal-tags&quot;&gt;&lt;/div&gt;&lt;div class=&quot;modal-section&quot;&gt;&lt;h3&gt;담당 업무&lt;/h3&gt;&lt;ul id=&quot;modal-duties&quot;&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div class=&quot;modal-section&quot;&gt;&lt;h3&gt;지원 자격&lt;/h3&gt;&lt;ul id=&quot;modal-qualifications&quot;&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div class=&quot;modal-section&quot;&gt;&lt;h3&gt;근무 조건&lt;/h3&gt;&lt;p id=&quot;modal-conditions&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;apply-note&quot;&gt;지원하기를 누르면 지원서 작성 및 서류 첨부 페이지로 이동합니다.&lt;/div&gt;&lt;div class=&quot;modal-actions&quot;&gt;&lt;button class=&quot;primary-btn&quot; id=&quot;modal-done&quot;&gt;지원하기 →&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;script&gt;
@@ -1896,7 +1896,7 @@ body{background:#f9f8f4!important;color:#292b2b!important}
 
 const search=document.getElementById('job-search'),typeFilter=document.getElementById('type-filter'),teamFilter=document.getElementById('team-filter'),cards=[...document.querySelectorAll('.job-card')],count=document.getElementById('result-count'),empty=document.getElementById('empty-state');
 function filterJobs(){const q=search.value.trim().toLowerCase();let visible=0;cards.forEach(card=&gt;{const text=(card.dataset.title+' '+card.dataset.keywords+' '+card.dataset.team+' '+card.dataset.type+' '+card.innerText).toLowerCase();const okText=!q||text.includes(q);const okType=typeFilter.value==='all'||card.dataset.type===typeFilter.value;const okTeam=teamFilter.value==='all'||card.dataset.team===teamFilter.value;card.style.display=okText&amp;&amp;okType&amp;&amp;okTeam?'':'none';if(okText&amp;&amp;okType&amp;&amp;okTeam)visible++});count.textContent=visible;empty.style.display=visible?'none':'block'}search.addEventListener('input',filterJobs);typeFilter.addEventListener('change',filterJobs);teamFilter.addEventListener('change',filterJobs);
-const jobs={night:{title:'야간 작업 및 혼령 관리 특별 인력',team:'야간운영부',type:'정규직',duties:['야간 현장 운영 및 혼령 분류 업무','작업 기록 작성과 인수인계','현장 안전 수칙 준수 및 이상 상황 보고'],qualifications:['교대·야간 근무가 가능한 분','정해진 절차를 침착하게 수행할 수 있는 분','현장 운영 또는 안전 관리 경험자 우대'],conditions:'고용 형태: 정규직 · 근무 형태: 야간 교대 근무 · 모집: 상시 접수'},records:{title:'혼령 기록 및 문서 관리 담당자',team:'혼령관리부',type:'계약직',duties:['혼령 관련 기록과 문서 데이터 입력 및 정리','부서별 문서 요청 확인 및 자료 전달','기록 누락 여부 확인과 정기 보고'],qualifications:['기본적인 문서 작성 및 PC 활용이 가능한 분','꼼꼼하고 책임감 있게 업무를 수행하는 분','문서 관리 또는 사무 보조 경험자 우대'],conditions:'고용 형태: 계약직 · 근무 형태: 주간 근무 · 접수 마감: 2026년 11월 30일'},logistics:{title:'특수 물류 및 납품 운영 담당자',team:'물류관리부',type:'정규직',duties:['물품 포장 및 재고 수량 확인','납품 일정 확인과 출고 업무 지원','물류 기록 작성 및 관련 부서와의 협업'],qualifications:['정확하고 안전하게 물품을 취급할 수 있는 분','시간 약속과 작업 규정을 준수하는 분','물류·재고 관리 경험자 우대'],conditions:'고용 형태: 정규직 · 근무 형태: 교대 근무 가능 · 접수 마감: 2026년 12월 15일'},safety:{title:'야간 시설 안전 점검 담당자',team:'안전관리부',type:'기간제',duties:['사업장 시설 및 안전 장비 정기 점검','점검표 작성과 이상 상황 보고','야간 순찰 및 안전 절차 준수'],qualifications:['야간 근무 및 사업장 순회가 가능한 분','체크리스트를 정확하게 작성할 수 있는 분','시설 관리 또는 안전 점검 경험자 우대'],conditions:'고용 형태: 기간제 · 근무 형태: 야간 순찰 · 접수 마감: 2026년 11월 10일'}};
+const jobs={night:{title:'야간 물류센터 운영 담당자',team:'야간운영부',type:'정규직',duties:['야간 현장 운영 및 상품 분류 업무','작업 기록 작성과 인수인계','현장 안전 수칙 준수 및 이상 상황 보고'],qualifications:['교대·야간 근무가 가능한 분','정해진 절차를 침착하게 수행할 수 있는 분','현장 운영 또는 안전 관리 경험자 우대'],conditions:'고용 형태: 정규직 · 근무 형태: 야간 교대 근무 · 모집: 상시 접수'},records:{title:'업무 기록 및 문서 관리 담당자',team:'경영지원부',type:'계약직',duties:['업무 관련 기록과 문서 데이터 입력 및 정리','부서별 문서 요청 확인 및 자료 전달','기록 누락 여부 확인과 정기 보고'],qualifications:['기본적인 문서 작성 및 PC 활용이 가능한 분','꼼꼼하고 책임감 있게 업무를 수행하는 분','문서 관리 또는 사무 보조 경험자 우대'],conditions:'고용 형태: 계약직 · 근무 형태: 주간 근무 · 접수 마감: 2026년 11월 30일'},logistics:{title:'특수 물류 및 납품 운영 담당자',team:'물류관리부',type:'정규직',duties:['물품 포장 및 재고 수량 확인','납품 일정 확인과 출고 업무 지원','물류 기록 작성 및 관련 부서와의 협업'],qualifications:['정확하고 안전하게 물품을 취급할 수 있는 분','시간 약속과 작업 규정을 준수하는 분','물류·재고 관리 경험자 우대'],conditions:'고용 형태: 정규직 · 근무 형태: 교대 근무 가능 · 접수 마감: 2026년 12월 15일'},safety:{title:'야간 시설 안전 점검 담당자',team:'안전관리부',type:'기간제',duties:['사업장 시설 및 안전 장비 정기 점검','점검표 작성과 이상 상황 보고','야간 순찰 및 안전 절차 준수'],qualifications:['야간 근무 및 사업장 순회가 가능한 분','체크리스트를 정확하게 작성할 수 있는 분','시설 관리 또는 안전 점검 경험자 우대'],conditions:'고용 형태: 기간제 · 근무 형태: 야간 순찰 · 접수 마감: 2026년 11월 10일'}};
 const modal=document.getElementById('job-modal');function openJob(key){if(['night','records','logistics','safety'].includes(key)){alert('이미 마감된 공고 입니다.');return;}const job=jobs[key];if(!job)return;document.getElementById('modal-title').textContent=job.title;document.getElementById('modal-tags').innerHTML=`&lt;span class=&quot;tag&quot;&gt;${job.team}&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;${job.type}&lt;/span&gt;`;document.getElementById('modal-duties').innerHTML=job.duties.map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join('');document.getElementById('modal-qualifications').innerHTML=job.qualifications.map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join('');document.getElementById('modal-conditions').textContent=job.conditions;modal.classList.add('open');document.getElementById('modal-close').focus()}document.querySelectorAll('.job-card').forEach(card=&gt;{const btn=card.querySelector('[data-job]');if(!btn)return;card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label',card.dataset.title+' 공고 확인');card.addEventListener('click',()=&gt;openJob(btn.dataset.job));card.addEventListener('keydown',e=&gt;{if(e.target===card&amp;&amp;(e.key==='Enter'||e.key===' ')){e.preventDefault();openJob(btn.dataset.job)}});btn.addEventListener('click',e=&gt;e.stopPropagation());btn.addEventListener('click',()=&gt;openJob(btn.dataset.job));});function closeModal(){modal.classList.remove('open')}document.getElementById('modal-close').addEventListener('click',closeModal);document.getElementById('modal-done').addEventListener('click',()=&gt;{window.parent.postMessage({type:'gwisimudam-investigate-more'},'*')});modal.addEventListener('click',e=&gt;{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=&gt;{if(e.key==='Escape')closeModal()});
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" style="display:block;width:100%;border:0;min-height:1000px;background:#f9f8f4" title="귀시무담 채용공고"></iframe></div>
 <div hidden="" id="news-view"><iframe id="news-frame" loading="eager" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;
@@ -2717,10 +2717,10 @@ html,body{height:auto!important;min-height:0!important;}body{display:block!impor
     &lt;article class=&quot;news-article-block&quot;&gt;
       &lt;div class=&quot;news-article-left&quot;&gt;
         &lt;div class=&quot;news-tag-kicker&quot;&gt;GWISIMUDAM NEWS - 01&lt;/div&gt;
-        &lt;h2&gt;'초고속 영혼 분류' 인공 물류 제어 성공… 야간 납품 효율 극대화&lt;/h2&gt;
-        &lt;div class=&quot;news-author&quot;&gt;경영전략실 랩실&lt;/div&gt;
+        &lt;h2&gt;자동 분류 시스템 도입… 물류 처리 효율 향상&lt;/h2&gt;
+        &lt;div class=&quot;news-author&quot;&gt;경영전략실&lt;/div&gt;
         &lt;p class=&quot;news-desc&quot;&gt;
-          심야 시간대 물류 이동 수단인 영혼 포집망은 본사 운영의 근간이다. 특히 악귀의 이동 경로를 역이용한 신규 '부적 필터링 시스템'은 기존의 물리적 한계를 뛰어넘어 업계에 큰 충격을 주었다. 본사 연구팀은 일반적인 상식을 뛰어넘는 주술적·공학적 융합 설계를 통해 대규모 영혼 분류 공정을 성공적으로 가동했다고 발표했다.
+          당사는 물류센터에 자동 분류 및 재고 관리 시스템을 도입했다. 신규 시스템은 상품별 출고 정보를 실시간으로 연동해 분류 오류를 줄이고 작업 효율을 높인다. 향후 운영 데이터를 바탕으로 적용 범위를 확대할 예정이다.
         &lt;/p&gt;
       &lt;/div&gt;
       &lt;div class=&quot;news-article-right&quot;&gt;
@@ -2737,7 +2737,7 @@ html,body{height:auto!important;min-height:0!important;}body{display:block!impor
         &lt;h2&gt;심야 작업 환경 개선 위한 '특수 보안등' 전사 도입 완료&lt;/h2&gt;
         &lt;div class=&quot;news-author&quot;&gt;보안관리실 기술팀&lt;/div&gt;
         &lt;p class=&quot;news-desc&quot;&gt;
-          당사는 임직원들의 안전하고 쾌적한 야간 근무 환경을 조성하기 위해 전 사옥에 걸쳐 고강도 특수 보안등 및 결계망 설치를 완료했다. 이번 개선을 통해 야간 작업 시 발생할 수 있는 원인 불명의 한기 및 악귀 침입 위험을 원천 차단하였으며, 직원들의 야간 피로도가 대폭 감소할 것으로 기대된다.
+          당사는 임직원들의 안전하고 쾌적한 야간 근무 환경을 조성하기 위해 전 사옥에 걸쳐 고효율 LED 조명 및 출입 통제 설비 설치를 완료했다. 이번 개선을 통해 야간 작업 시 발생할 수 있는 시야 확보와 무단 출입 예방을 강화하였으며, 직원들의 야간 피로도가 대폭 감소할 것으로 기대된다.
         &lt;/p&gt;
       &lt;/div&gt;
       &lt;div class=&quot;news-article-right&quot;&gt;
@@ -2751,10 +2751,10 @@ html,body{height:auto!important;min-height:0!important;}body{display:block!impor
     &lt;article class=&quot;news-article-block&quot;&gt;
       &lt;div class=&quot;news-article-left&quot;&gt;
         &lt;div class=&quot;news-tag-kicker&quot;&gt;GWISIMUDAM NEWS - 03&lt;/div&gt;
-        &lt;h2&gt;제1회 귀시무담 컴퍼니 '최우수 야간 납품러' 시상식 개최&lt;/h2&gt;
+        &lt;h2&gt;제1회 귀시무담 컴퍼니 '우수 물류 운영 사원' 시상식 개최&lt;/h2&gt;
         &lt;div class=&quot;news-author&quot;&gt;인사관리부 커뮤니케이션&lt;/div&gt;
         &lt;p class=&quot;news-desc&quot;&gt;
-          지난 분기 동안 가장 신속하고 정확하게 혼령 물류를 소화한 우수 사원들을 격려하기 위한 제1회 사내 시상식이 대강당에서 개최되었다. 수상자들에게는 특별 유급 휴가와 함께 최고급 원기 회복 야식 세트 및 명예 부적이 수여되어 사내 분위기를 한층 뜨겁게 달구었다.
+          지난 분기 동안 가장 신속하고 정확하게 물류 업무를 수행한 우수 사원들을 격려하기 위한 제1회 사내 시상식이 대강당에서 개최되었다. 수상자들에게는 특별 유급 휴가와 함께 성과 포상금 및 표창장이 수여되어 사내 분위기를 한층 뜨겁게 달구었다.
         &lt;/p&gt;
       &lt;/div&gt;
       &lt;div class=&quot;news-article-right&quot;&gt;
@@ -3098,18 +3098,18 @@ body{padding:0!important;background:#f9f8f4!important;} .site-header,.retro-brow
 /* 인물 정보 편집: name, role, team, quote, bio, tags, thumb(원형 사진), image(전신 일러스트)를 수정하세요.
    이미지 파일이 없으면 자동으로 기본 실루엣이 표시됩니다. 이미지 경로 예: &#x27;images/president.png&#x27; */
 const people=[
- {id:&#x27;president&#x27;,name:&#x27;이무현&#x27;,role:&#x27;회장&#x27;,team:&#x27;경영 총괄&#x27;,tone:&#x27;#716578&#x27;,thumb:&#x27;web6.png&#x27;,image:&#x27;&#x27;,quote:&#x27;“밤의 거래에도 지켜야 할 질서가 있습니다.”&#x27;,bio:&#x27;귀시무담 컴퍼니의 설립과 운영을 총괄합니다.\n시장의 균형을 유지하고 모든 부서가 같은 방향으로 움직일 수 있도록 최종 의사결정을 담당합니다.&#x27;,tags:[&#x27;최고경영자&#x27;,&#x27;경영 전략&#x27;,&#x27;대외 협력&#x27;]},
- {id:&#x27;operations&#x27;,name:&#x27;임도윤&#x27;,role:&#x27;운영본부 · 팀장&#x27;,team:&#x27;운영관리팀&#x27;,tone:&#x27;#61768a&#x27;,thumb:&#x27;&#x27;,image:&#x27;&#x27;,quote:&#x27;“시장이 잠들지 않는 한, 우리의 업무도 멈추지 않습니다.”&#x27;,bio:&#x27;현장 운영과 근무 일정을 관리합니다.\n야간 교대 체계, 업무 지침, 부서 간 협업을 조율하며 매일의 운영을 책임집니다.&#x27;,tags:[&#x27;현장 운영&#x27;,&#x27;근무 관리&#x27;,&#x27;업무 조율&#x27;]},
- {id:&#x27;logistics&#x27;,name:&#x27;김화정&#x27;,role:&#x27;물류본부 · 팀장&#x27;,team:&#x27;물류관리팀&#x27;,tone:&#x27;#9a7568&#x27;,thumb:&#x27;&#x27;,image:&#x27;&#x27;,quote:&#x27;“보이지 않는 물건도, 반드시 제시간에 도착해야 합니다.”&#x27;,bio:&#x27;귀시 시장의 생산·포장·배송 전 과정을 관리합니다.\n정확한 분류와 빠른 납품을 위해 물류 흐름을 설계하고 감독합니다.&#x27;,tags:[&#x27;생산 관리&#x27;,&#x27;물류&#x27;,&#x27;납품&#x27;]},
- {id:&#x27;security&#x27;,name:&#x27;차시헌&#x27;,role:&#x27;보안본부 · 팀장&#x27;,team:&#x27;보안관리팀&#x27;,tone:&#x27;#69776d&#x27;,thumb:&#x27;&#x27;,image:&#x27;&#x27;,quote:&#x27;“문을 열기 전에, 무엇이 들어오는지부터 확인하십시오.”&#x27;,bio:&#x27;야간 출입 통제와 내부 보안 체계를 담당합니다.\n이상 징후를 점검하고 직원과 시설의 안전을 지키기 위한 대응 절차를 운영합니다.&#x27;,tags:[&#x27;출입 통제&#x27;,&#x27;시설 보안&#x27;,&#x27;위험 대응&#x27;]},
- {id:&#x27;hr&#x27;,name:&#x27;서이현&#x27;,role:&#x27;경영지원본부 · 팀장&#x27;,team:&#x27;인사관리팀&#x27;,tone:&#x27;#927c95&#x27;,thumb:&#x27;&#x27;,image:&#x27;&#x27;,quote:&#x27;“좋은 조직은 각자의 자리를 제대로 찾을 때 완성됩니다.”&#x27;,bio:&#x27;신규 직원 채용과 인사 운영을 담당합니다.\n직원 교육, 복리후생, 조직 문화를 관리하며 귀시무담의 구성원들을 지원합니다.&#x27;,tags:[&#x27;인재 채용&#x27;,&#x27;직원 교육&#x27;,&#x27;조직 문화&#x27;]}
+ {id:&#x27;president&#x27;,name:&#x27;이무현&#x27;,role:&#x27;회장&#x27;,team:&#x27;경영 총괄&#x27;,tone:&#x27;#716578&#x27;,thumb:&#x27;images/web6.png&#x27;,image:&#x27;&#x27;,quote:&#x27;“기업의 성장은 고객의 신뢰에서 시작됩니다.”&#x27;,bio:&#x27;귀시무담 컴퍼니의 설립과 운영을 총괄합니다.\n시장의 균형을 유지하고 모든 부서가 같은 방향으로 움직일 수 있도록 최종 의사결정을 담당합니다.&#x27;,tags:[&#x27;최고경영자&#x27;,&#x27;경영 전략&#x27;,&#x27;대외 협력&#x27;]},
+ {id:&#x27;operations&#x27;,name:&#x27;임도윤&#x27;,role:&#x27;운영본부 · 팀장&#x27;,team:&#x27;운영관리팀&#x27;,tone:&#x27;#61768a&#x27;,thumb:&#x27;images/web11.png&#x27;,image:&#x27;&#x27;,quote:&#x27;“안정적인 현장 운영이 경쟁력의 기반입니다.”&#x27;,bio:&#x27;현장 운영과 근무 일정을 관리합니다.\n야간 교대 체계, 업무 지침, 부서 간 협업을 조율하며 매일의 운영을 책임집니다.&#x27;,tags:[&#x27;현장 운영&#x27;,&#x27;근무 관리&#x27;,&#x27;업무 조율&#x27;]},
+ {id:&#x27;logistics&#x27;,name:&#x27;김화정&#x27;,role:&#x27;물류본부 · 팀장&#x27;,team:&#x27;물류관리팀&#x27;,tone:&#x27;#9a7568&#x27;,thumb:&#x27;images/web10.png&#x27;,image:&#x27;&#x27;,quote:&#x27;“정확한 배송은 고객과의 기본적인 약속입니다.”&#x27;,bio:&#x27;상품의 생산·포장·배송 전 과정을 관리합니다.\n정확한 분류와 빠른 납품을 위해 물류 흐름을 설계하고 감독합니다.&#x27;,tags:[&#x27;생산 관리&#x27;,&#x27;물류&#x27;,&#x27;납품&#x27;]},
+ {id:&#x27;security&#x27;,name:&#x27;차시헌&#x27;,role:&#x27;보안본부 · 팀장&#x27;,team:&#x27;보안관리팀&#x27;,tone:&#x27;#69776d&#x27;,thumb:&#x27;images/web9.png&#x27;,image:&#x27;&#x27;,quote:&#x27;“안전한 근무 환경은 철저한 예방에서 시작됩니다.”&#x27;,bio:&#x27;야간 출입 통제와 내부 보안 체계를 담당합니다.\n이상 징후를 점검하고 직원과 시설의 안전을 지키기 위한 대응 절차를 운영합니다.&#x27;,tags:[&#x27;출입 통제&#x27;,&#x27;시설 보안&#x27;,&#x27;위험 대응&#x27;]},
+ {id:&#x27;hr&#x27;,name:&#x27;서이현&#x27;,role:&#x27;경영지원본부 · 팀장&#x27;,team:&#x27;인사관리팀&#x27;,tone:&#x27;#927c95&#x27;,thumb:&#x27;images/web8.png&#x27;,image:&#x27;&#x27;,quote:&#x27;“좋은 조직은 각자의 자리를 제대로 찾을 때 완성됩니다.”&#x27;,bio:&#x27;신규 직원 채용과 인사 운영을 담당합니다.\n직원 교육, 복리후생, 조직 문화를 관리하며 귀시무담의 구성원들을 지원합니다.&#x27;,tags:[&#x27;인재 채용&#x27;,&#x27;직원 교육&#x27;,&#x27;조직 문화&#x27;]}
 ];
 const $=id=&gt;document.getElementById(id);
 
 function layoutTeams(){const cols=window.matchMedia(&quot;(max-width:700px)&quot;).matches?2:4;const activeIndex=-1;document.querySelectorAll(&quot;#teamsRow .team&quot;).forEach((team,i)=&gt;{team.style.gridColumn=String(i%cols+1);team.style.gridRow=String(Math.floor(i/cols)*2+1)});if(activeIndex&gt;=0){const detail=$(&quot;profile&quot;);detail.style.gridColumn=&quot;1 / -1&quot;;detail.style.gridRow=String(Math.floor(activeIndex/cols)*2+2)}}
 window.addEventListener(&quot;resize&quot;,layoutTeams);
 function safeImage(src,alt,cls){const img=document.createElement(&#x27;img&#x27;);img.src=src;img.alt=alt;img.className=cls||&#x27;&#x27;;return img;}
-function createCard(p){const btn=document.createElement(&#x27;div&#x27;);btn.className=&#x27;person-btn&#x27;;btn.dataset.id=p.id;const circle=document.createElement(&#x27;div&#x27;);circle.className=&#x27;portrait&#x27;;circle.style.setProperty(&#x27;--tone&#x27;,p.tone);const fallback=document.createElement(&#x27;span&#x27;);fallback.className=&#x27;placeholder&#x27;;fallback.textContent=p.id===&#x27;president&#x27;?&#x27;會&#x27;:p.name.slice(0,1);circle.append(fallback);if(p.thumb){const img=safeImage(p.thumb,p.name+&#x27; 프로필 사진&#x27;);img.onerror=()=&gt;img.remove();circle.append(img)}const name=document.createElement(&#x27;span&#x27;);name.className=&#x27;person-name&#x27;;name.textContent=p.name;const role=document.createElement(&#x27;span&#x27;);role.className=&#x27;person-role&#x27;;role.textContent=p.role;btn.append(circle,name,role);return btn;}
+function createCard(p){const btn=document.createElement(&#x27;div&#x27;);btn.className=&#x27;person-btn&#x27;;btn.dataset.id=p.id;const circle=document.createElement(&#x27;div&#x27;);circle.className=&#x27;portrait&#x27;;circle.style.setProperty(&#x27;--tone&#x27;,p.tone);const fallback=document.createElement(&#x27;span&#x27;);fallback.className=&#x27;placeholder&#x27;;fallback.textContent=p.id===&#x27;president&#x27;?&#x27;會&#x27;:p.name.slice(0,1);circle.append(fallback);if(p.thumb){const img=safeImage(p.thumb,p.name+&#x27; 프로필 사진&#x27;);img.style.position=&#x27;absolute&#x27;;img.style.inset=&#x27;0&#x27;;img.onload=()=&gt;{fallback.style.display=&#x27;none&#x27;};img.onerror=()=&gt;{img.remove();fallback.style.display=&#x27;&#x27;};circle.append(img)}const name=document.createElement(&#x27;span&#x27;);name.className=&#x27;person-name&#x27;;name.textContent=p.name;const role=document.createElement(&#x27;span&#x27;);role.className=&#x27;person-role&#x27;;role.textContent=p.role;btn.append(circle,name,role);return btn;}
 people.forEach((p,i)=&gt;{if(i===0){$(&#x27;presidentRow&#x27;).append(createCard(p))}else{const team=document.createElement(&#x27;div&#x27;);team.className=&#x27;team&#x27;;const stem=document.createElement(&#x27;div&#x27;);stem.className=&#x27;team-stem&#x27;;const label=document.createElement(&#x27;div&#x27;);label.className=&#x27;team-name&#x27;;label.textContent=p.team;team.append(stem,createCard(p),label);$(&#x27;teamsRow&#x27;).append(team)}});
 layoutTeams();
 
@@ -3341,7 +3341,7 @@ body{padding:0!important;background:#f9f8f4!important}.page-hero{margin:0}.site-
   &lt;div class=&quot;page-hero-inner&quot;&gt;
     &lt;div class=&quot;eyebrow&quot;&gt;ABOUT US · GWISIMUDAM COMPANY&lt;/div&gt;
     &lt;h1&gt;보이지 않는 질서를,&lt;br&gt;흔들림 없이 운영하다.&lt;/h1&gt;
-    &lt;p&gt;귀시무담 컴퍼니는 귀시의 유통과 야간 물류, 혼령 관리 시스템을 총괄하는 상단 기업입니다. 오래된 질서와 새로운 기술을 연결하며, 밤의 시장이 멈추지 않도록 움직입니다.&lt;/p&gt;
+    &lt;p&gt;귀시무담 컴퍼니는 유통과 생산, 물류 운영을 전문으로 하는 기업입니다. 체계적인 운영 시스템과 기술을 바탕으로 고객에게 안정적인 서비스를 제공합니다.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/section&gt;
 
@@ -3352,17 +3352,17 @@ body{padding:0!important;background:#f9f8f4!important}.page-hero{margin:0}.site-
       &lt;div class=&quot;section-heading&quot;&gt;
         &lt;div class=&quot;section-kicker&quot;&gt;WHO WE ARE&lt;/div&gt;
         &lt;h2 class=&quot;section-title&quot;&gt;귀시무담 컴퍼니 소개&lt;/h2&gt;
-        &lt;p class=&quot;section-desc&quot;&gt;귀시의 밤을 연결하는 운영 기업. 보이지 않는 흐름을 관리하고, 시장과 사람 사이의 약속을 지킵니다.&lt;/p&gt;
+        &lt;p class=&quot;section-desc&quot;&gt;생산부터 배송까지 연결하는 종합 유통 기업. 효율적인 운영과 품질 관리를 통해 고객의 신뢰를 쌓아갑니다.&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class=&quot;intro-grid&quot;&gt;
         &lt;div class=&quot;intro-copy&quot;&gt;
           &lt;p class=&quot;lead&quot;&gt;밤이 깊어져도 시장은 멈추지 않습니다.&lt;br&gt;우리는 그 흐름을 책임집니다.&lt;/p&gt;
-          &lt;p&gt;귀시무담은 시장의 유통을 총괄하고 야간 납품을 하기 위해 설립되었습니다. 전통적인 방식과 현대적인 물류 제어 기술을 결합을 해서 예측하기 어려운 밤의 환경에서도 안전적인 운영을 목표로 하고 있습니다.&lt;/p&gt;
-          &lt;p style=&quot;margin-top:13px;&quot;&gt;당사의 모든 업무는 정확한 분류, 전달, 철저한 보안 이라는 원칙아래 이루어지고 있습니다. 우리는 단순히 물건을 옮기는 회사를 넘어서 밤의 질서가 유지되도록 하는 것을 목표로 합니다.&lt;/p&gt;
+          &lt;p&gt;귀시무담은 안정적인 상품 공급과 효율적인 유통 서비스를 제공하기 위해 설립되었습니다. 현장 운영 경험과 물류 관리 기술을 결합하여 안정적인 공급 체계를 구축하고 있습니다.&lt;/p&gt;
+          &lt;p style=&quot;margin-top:13px;&quot;&gt;당사의 모든 업무는 정확한 재고 관리, 신속한 배송, 철저한 안전 관리라는 원칙에 따라 이루어집니다. 고객과 협력사에 지속적인 가치를 제공하는 것을 목표로 합니다.&lt;/p&gt;
         &lt;/div&gt;
         &lt;aside class=&quot;intro-panel&quot;&gt;
           &lt;div class=&quot;panel-label&quot;&gt;OUR PURPOSE&lt;/div&gt;
-          &lt;blockquote&gt;“밤의 질서를 지키는 일.&lt;br&gt;그것이 우리의 업무입니다.”&lt;/blockquote&gt;
+          &lt;blockquote&gt;“고객과의 약속을 지키는 일.&lt;br&gt;그것이 우리의 업무입니다.”&lt;/blockquote&gt;
           &lt;div class=&quot;panel-foot&quot;&gt;GWISIMUDAM COMPANY · Since 2026&lt;/div&gt;
         &lt;/aside&gt;
       &lt;/div&gt;
@@ -3379,8 +3379,8 @@ body{padding:0!important;background:#f9f8f4!important}.page-hero{margin:0}.site-
         &lt;div class=&quot;chairman-copy&quot;&gt;
           &lt;div class=&quot;quote-label&quot;&gt;회장의 한마디&lt;/div&gt;
           &lt;h2&gt;“보이지 않는 곳일수록&lt;br&gt;더욱 정확해야 합니다.”&lt;/h2&gt;
-          &lt;p&gt;귀시무담 컴퍼니가 지키는 것은 단순한 납품 일정이나 숫자로 기록되는 실적만이 아닙니다. 우리가 지켜야 할 것은 시장의 신뢰와 밤의 균형입니다. 작은 실수 하나가 큰 혼란으로 이어질 수 있기에, 우리는 기본을 반복하고 약속을 지키는 일을 가장 중요하게 생각합니다.&lt;/p&gt;
-          &lt;p style=&quot;margin-top:10px;&quot;&gt;앞으로도 원칙을 잃지 않으면서 더 안전하고 효율적인 운영 방식을 찾아가겠습니다. 귀시의 밤이 흔들림 없이 이어지도록, 각자의 자리에서 맡은 일을 다해 주시기 바랍니다.&lt;/p&gt;
+          &lt;p&gt;귀시무담 컴퍼니가 지키는 것은 단순한 납품 일정이나 숫자로 기록되는 실적만이 아닙니다. 우리가 지켜야 할 것은 고객과 협력사의 신뢰입니다. 작은 실수 하나가 큰 혼란으로 이어질 수 있기에, 우리는 기본을 반복하고 약속을 지키는 일을 가장 중요하게 생각합니다.&lt;/p&gt;
+          &lt;p style=&quot;margin-top:10px;&quot;&gt;앞으로도 원칙을 잃지 않으면서 더 안전하고 효율적인 운영 방식을 찾아가겠습니다. 안정적인 사업 운영을 위해, 각자의 자리에서 맡은 일을 다해 주시기 바랍니다.&lt;/p&gt;
           &lt;div class=&quot;chairman-sign&quot;&gt;귀시무담 컴퍼니 &lt;strong&gt;이무현 회장&lt;/strong&gt;&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
@@ -3392,18 +3392,18 @@ body{padding:0!important;background:#f9f8f4!important}.page-hero{margin:0}.site-
       &lt;div class=&quot;section-heading&quot;&gt;
         &lt;div class=&quot;section-kicker&quot;&gt;COMPANY OVERVIEW&lt;/div&gt;
         &lt;h2 class=&quot;section-title&quot;&gt;우리가 하는 일&lt;/h2&gt;
-        &lt;p class=&quot;section-desc&quot;&gt;귀시의 안정적인 운영을 위해 세 가지 핵심 분야를 중심으로 업무를 수행합니다.&lt;/p&gt;
+        &lt;p class=&quot;section-desc&quot;&gt;안정적인 사업 운영을 위해 세 가지 핵심 분야를 중심으로 업무를 수행합니다.&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class=&quot;overview-grid&quot;&gt;
         &lt;article class=&quot;overview-card&quot;&gt;
           &lt;div class=&quot;number&quot;&gt;01 / LOGISTICS&lt;/div&gt;
           &lt;h3&gt;야간 물류 운영&lt;/h3&gt;
-          &lt;p&gt;귀시 내 상점과 거점을 연결하는 야간 배송 체계를 운영하고, 시간과 상황에 맞춘 물류 흐름을 관리합니다.&lt;/p&gt;
+          &lt;p&gt;지역 내 판매점과 물류 거점을 연결하는 야간 배송 체계를 운영하고, 시간과 상황에 맞춘 물류 흐름을 관리합니다.&lt;/p&gt;
         &lt;/article&gt;
         &lt;article class=&quot;overview-card&quot;&gt;
           &lt;div class=&quot;number&quot;&gt;02 / CLASSIFICATION&lt;/div&gt;
-          &lt;h3&gt;혼령 분류 및 관리&lt;/h3&gt;
-          &lt;p&gt;혼령 이동 경로와 특성을 분류하고, 전용 필터링 시스템을 통해 안전하고 효율적인 처리를 지원합니다.&lt;/p&gt;
+          &lt;h3&gt;상품 분류 및 관리&lt;/h3&gt;
+          &lt;p&gt;상품별 재고와 출고 정보를 관리하고, 자동 분류 시스템을 통해 정확하고 효율적인 물류 처리를 지원합니다.&lt;/p&gt;
         &lt;/article&gt;
         &lt;article class=&quot;overview-card&quot;&gt;
           &lt;div class=&quot;number&quot;&gt;03 / SECURITY&lt;/div&gt;
@@ -3428,11 +3428,11 @@ body{padding:0!important;background:#f9f8f4!important}.page-hero{margin:0}.site-
         &lt;/article&gt;
         &lt;article class=&quot;principle&quot;&gt;
           &lt;h3&gt;신속성&lt;/h3&gt;
-          &lt;p&gt;야간 시장의 특수한 흐름에 맞춰 상황을 빠르게 파악하고 필요한 조치를 실행합니다.&lt;/p&gt;
+          &lt;p&gt;수요와 물류 환경의 변화에 맞춰 상황을 빠르게 파악하고 필요한 조치를 실행합니다.&lt;/p&gt;
         &lt;/article&gt;
         &lt;article class=&quot;principle&quot;&gt;
           &lt;h3&gt;보안성&lt;/h3&gt;
-          &lt;p&gt;임직원과 거래처, 귀시의 질서를 보호하기 위해 보안 규정과 현장 대응 체계를 유지합니다.&lt;/p&gt;
+          &lt;p&gt;임직원과 거래처, 사업장를 보호하기 위해 보안 규정과 현장 대응 체계를 유지합니다.&lt;/p&gt;
         &lt;/article&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -3451,21 +3451,21 @@ body{padding:0!important;background:#f9f8f4!important}.page-hero{margin:0}.site-
           &lt;div class=&quot;timeline-marker&quot;&gt;&lt;/div&gt;
           &lt;div class=&quot;timeline-card&quot;&gt;
             &lt;div class=&quot;timeline-year&quot;&gt;2026&lt;/div&gt;
-            &lt;div&gt;&lt;h3 class=&quot;timeline-title&quot;&gt;귀시무담 컴퍼니 설립&lt;/h3&gt;&lt;p class=&quot;timeline-desc&quot;&gt;귀시 시장의 유통을 총괄하는 상단 기업으로 공식 출범했습니다.&lt;/p&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;h3 class=&quot;timeline-title&quot;&gt;귀시무담 컴퍼니 설립&lt;/h3&gt;&lt;p class=&quot;timeline-desc&quot;&gt;상품 유통 및 물류 서비스 전문 기업으로 공식 출범했습니다.&lt;/p&gt;&lt;/div&gt;
           &lt;/div&gt;
         &lt;/article&gt;
         &lt;article class=&quot;timeline-item&quot;&gt;
           &lt;div class=&quot;timeline-marker&quot;&gt;&lt;/div&gt;
           &lt;div class=&quot;timeline-card&quot;&gt;
             &lt;div class=&quot;timeline-year&quot;&gt;2026&lt;/div&gt;
-            &lt;div&gt;&lt;h3 class=&quot;timeline-title&quot;&gt;첫 손님 입점&lt;/h3&gt;&lt;p class=&quot;timeline-desc&quot;&gt;첫 번째 손님이 편의점에 입점하며 본격적인 운영을 시작했습니다.&lt;/p&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;h3 class=&quot;timeline-title&quot;&gt;첫 유통 거점 운영 개시&lt;/h3&gt;&lt;p class=&quot;timeline-desc&quot;&gt;첫 판매 거점 운영을 시작하며 상품 공급망을 구축했습니다.&lt;/p&gt;&lt;/div&gt;
           &lt;/div&gt;
         &lt;/article&gt;
         &lt;article class=&quot;timeline-item&quot;&gt;
           &lt;div class=&quot;timeline-marker&quot;&gt;&lt;/div&gt;
           &lt;div class=&quot;timeline-card&quot;&gt;
             &lt;div class=&quot;timeline-year&quot;&gt;2026&lt;/div&gt;
-            &lt;div&gt;&lt;h3 class=&quot;timeline-title&quot;&gt;출근 시스템 완성&lt;/h3&gt;&lt;p class=&quot;timeline-desc&quot;&gt;직원 출근 시스템과 손님 대응 매뉴얼을 정비해 기본 운영 체계를 완성했습니다.&lt;/p&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;h3 class=&quot;timeline-title&quot;&gt;통합 운영 체계 구축&lt;/h3&gt;&lt;p class=&quot;timeline-desc&quot;&gt;근태 관리 시스템과 고객 응대 매뉴얼을 정비해 기본 운영 체계를 구축했습니다.&lt;/p&gt;&lt;/div&gt;
           &lt;/div&gt;
         &lt;/article&gt;
       &lt;/div&gt;
@@ -3483,13 +3483,13 @@ body{padding:0!important;background:#f9f8f4!important}.page-hero{margin:0}.site-
 </div>
 <div class="company-footer-details">
 <div><span class="footer-label">회사명</span><span>주식회사 귀시무담 컴퍼니</span></div>
-<div><span class="footer-label">대표이사</span><span>경영지원실</span></div>
+<div><span class="footer-label">담당 부서</span><span>경영지원실</span></div>
 <div><span class="footer-label">본사</span><span>귀시구 야시장로 26, 귀시무담 본사</span></div>
 <div><span class="footer-label">대표 이메일</span><span>contact@gwisimudam.example</span></div>
 <div><span class="footer-label">채용 문의</span><a class="recruit-email-link" href="#investigation-note" title="조사기록에 이메일 기록">recruit@gwisimudam.example</a></div>
 <div><span class="footer-label">운영 시간</span><span>월–금 18:00–06:00</span></div>
 </div>
-<div class="company-footer-bottom"><span>© 2026 GWISIMUDAM COMPANY. ALL RIGHTS RESERVED.</span><span>심야 물류 · 생산 · 특수 관리</span></div>
+<div class="company-footer-bottom"><span>© 2026 GWISIMUDAM COMPANY. ALL RIGHTS RESERVED.</span><span>물류 · 생산 · 유통</span></div>
 </div>
 </footer>
 <div id="gw-clue-search-fullscreen"><div class="gw-fullscreen-search-bar"><span>▣ GWISIMUDAM EXPLORER — 검색</span><div class="gw-search-window-controls"><button id="gw-clue-search-min" title="최소화" type="button">─</button><button id="gw-clue-search-max" title="이전 크기로 복원" type="button">❐</button><button id="gw-clue-search-close" title="닫기" type="button">×</button></div></div><iframe id="gw-clue-search-frame" title="검색 브라우저 전체화면"></iframe></div></div>
@@ -4093,7 +4093,7 @@ body{padding:0!important;background:#f9f8f4!important}.page-hero{margin:0}.site-
   render();
 })();
 </script>
-<div aria-label="게임 대화창" aria-modal="false" id="investigation-dialogue" role="dialog" style="display:none"><img alt="" class="game-dialogue-background" src="chat.png"/><img alt="캐릭터 프로필" class="game-dialogue-portrait" src="c_1.png"/><span class="game-dialogue-name">-</span><span class="game-dialogue-text">(아직은 정보를 더 찾아보자)</span></div><script>
+<div aria-label="게임 대화창" aria-modal="false" id="investigation-dialogue" role="dialog" style="display:none"><img alt="" class="game-dialogue-background" src="images/chat.png"/><img alt="캐릭터 프로필" class="game-dialogue-portrait" src="images/c_1.png"/><span class="game-dialogue-name">-</span><span class="game-dialogue-text">(아직은 정보를 더 찾아보자)</span></div><script>
 (function(){
  const dialogue=document.getElementById('investigation-dialogue');
  window.addEventListener('message',function(event){
@@ -4301,8 +4301,9 @@ body{padding:0!important;background:#f9f8f4!important}.page-hero{margin:0}.site-
 &lt;style&gt;
 @font-face{font-family:Galmuri;src:url('https://cdn.jsdelivr.net/npm/galmuri@latest/dist/Galmuri11.woff2') format('woff2');font-display:swap}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{font-family:Galmuri,'Courier New',monospace;color:#f4efe0;background:#202e3c;user-select:none}
-.desktop{position:relative;height:calc(100dvh - 46px);overflow:hidden;background:linear-gradient(180deg,#192333 0%,#30465a 43%,#65717a 76%,#a18e7c 100%)}
+.desktop{position:relative;height:calc(100dvh - 46px);overflow:hidden;background:#79536a url('images/web_.png') center/cover no-repeat}
 .desktop:before{display:none}
+#desktop &gt; .moon,#desktop &gt; .star,#desktop &gt; .cloud,#desktop &gt; .mountain,#desktop &gt; .ground,#desktop &gt; .grain{display:none!important}
 .moon{position:absolute;width:96px;height:96px;top:14%;right:22%;background:#e9ddba;box-shadow:0 0 0 8px #c9c5ae30,0 0 0 20px #b5b3aa13,8px 8px 0 #c7bca1;image-rendering:pixelated;clip-path:polygon(12% 0,88% 0,88% 12%,100% 12%,100% 88%,88% 88%,88% 100%,12% 100%,12% 88%,0 88%,0 12%,12% 12%)}
 .star{position:absolute;width:5px;height:5px;background:#e4dfcb;box-shadow:0 0 0 2px #e4dfcb22;animation:blink 3s steps(2) infinite}.star:nth-child(even){animation-delay:1.2s}@keyframes blink{50%{opacity:.25}}
 .cloud{position:absolute;height:16px;background:#80909a;opacity:.48;box-shadow:16px -8px 0 #80909a,40px -8px 0 #80909a,64px 0 0 #80909a,88px 0 0 #80909a;image-rendering:pixelated}.cloud.a{top:27%;left:35%;width:90px}.cloud.b{top:17%;right:8%;width:70px;opacity:.3}.cloud.c{top:39%;left:12%;width:90px;opacity:.25}
@@ -4327,7 +4328,7 @@ body{display:flex;justify-content:center;align-items:stretch;padding:0!important
 .retro-browser-tag{background:#e6b949;color:white;border:2px solid #ae7c25;padding:6px 9px;white-space:nowrap;font-size:11px}
 .retro-nav-icon{background:#eceef1;border:2px solid;border-color:#fff #6b7180 #6b7180 #fff;padding:4px 7px;color:#3d4560}
 .retro-address-label{white-space:nowrap}.retro-address{flex:1;min-width:0;background:white;border:2px solid;border-color:#6b7180 #fff #fff #6b7180;padding:5px 9px;color:#272b3c;font-size:11px}
-.desktop{flex:1;min-height:0;height:auto;background:linear-gradient(180deg,#192333 0%,#30465a 43%,#65717a 76%,#a18e7c 100%)}
+.desktop{flex:1;min-height:0;height:auto;background:#79536a url('images/web_.png') center/cover no-repeat}
 .taskbar{position:relative;flex:none;height:46px;z-index:11}
 .retro-status{height:31px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#4c6ab2;color:#fff;border-top:3px solid #9aabd7;font-size:11px;z-index:11}
 .start-menu{bottom:77px}
@@ -5032,7 +5033,7 @@ document.querySelectorAll('.retro-browser-top .gw-win-btn').forEach(btn=&gt;btn.
 }
 
 
-/* game1.html의 chat.png 대화창 이미지와 같은 좌표에 텍스트 배치 */
+/* game1.html의 images/chat.png 대화창 이미지와 같은 좌표에 텍스트 배치 */
 #investigation-dialogue{position:fixed;z-index:9000;left:50%;bottom:0;width:min(96vw,1250px);aspect-ratio:2048 / 684;transform:translate(-50%,8%);display:none;cursor:pointer;border:0;background:transparent;box-shadow:none;padding:0;font-family:'Galmuri11',monospace!important;color:#f6f2eb;text-shadow:1px 2px 0 #111;image-rendering:pixelated}
 #investigation-dialogue.dialogue-visible{display:block!important;animation:jobDialogueSlideUp .48s cubic-bezier(.22,1,.36,1) both}
 @keyframes jobDialogueSlideUp{from{opacity:0;transform:translate(-50%,45%)}to{opacity:1;transform:translate(-50%,8%)}}
@@ -5314,7 +5315,7 @@ style.textContent=`body.gw-email-results-active .retro-browser-content{display:f
 style.textContent += '.gw-email-result .gw-result-collected-link,.gw-email-result .gw-result-collected-link:visited{display:inline;background:#aeb0b1!important;color:#171717!important;padding:0 2px;text-decoration:none!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}.gw-email-result .gw-result-collected-link:hover{text-decoration:underline!important}';
 document.head.appendChild(style);
 const result=document.createElement(&amp;#x27;section&amp;#x27;);result.className=&amp;#x27;gw-email-result&amp;#x27;;result.hidden=true;
-result.innerHTML=&amp;#x27;&amp;lt;div class=&amp;quot;gw-email-top&amp;quot;&amp;gt;&amp;lt;img class=&amp;quot;gw-email-image&amp;quot; src=&amp;quot;web1.png&amp;quot; alt=&amp;quot;검색 결과 이미지&amp;quot;/&amp;gt;&amp;lt;div class=&amp;quot;gw-email-copy&amp;quot;&amp;gt;&amp;lt;h2&amp;gt;GX 편의점 인사팀장 | 서이현&amp;lt;/h2&amp;gt;&amp;lt;p&amp;gt;e-mail | &amp;lt;a class=&amp;quot;gw-result-collected-link&amp;quot; href=&amp;quot;mailto:recruit@gwisimudam.example&amp;quot;&amp;gt;recruit@gwisimudam.example&amp;lt;/a&amp;gt;&amp;lt;br&amp;gt;전화번호 | 010-0000-0000&amp;lt;br&amp;gt;SNS | -&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;GX 편의점 채용관련 일을 담당하고 있습니다. 새벽, 공휴일은 연락이 어려울수 있습니다.&amp;lt;/p&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;div class=&amp;quot;gw-email-detail&amp;quot;&amp;gt;검색 결과가 더 없습니다.&amp;lt;/div&amp;gt;&amp;#x27;;
+result.innerHTML=&amp;#x27;&amp;lt;div class=&amp;quot;gw-email-top&amp;quot;&amp;gt;&amp;lt;img class=&amp;quot;gw-email-image&amp;quot; src=&amp;quot;images/web1.png&amp;quot; alt=&amp;quot;검색 결과 이미지&amp;quot;/&amp;gt;&amp;lt;div class=&amp;quot;gw-email-copy&amp;quot;&amp;gt;&amp;lt;h2&amp;gt;GX 편의점 인사팀장 | 서이현&amp;lt;/h2&amp;gt;&amp;lt;p&amp;gt;e-mail | &amp;lt;a class=&amp;quot;gw-result-collected-link&amp;quot; href=&amp;quot;mailto:recruit@gwisimudam.example&amp;quot;&amp;gt;recruit@gwisimudam.example&amp;lt;/a&amp;gt;&amp;lt;br&amp;gt;전화번호 | 010-0000-0000&amp;lt;br&amp;gt;SNS | -&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;GX 편의점 채용관련 일을 담당하고 있습니다. 새벽, 공휴일은 연락이 어려울수 있습니다.&amp;lt;/p&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;div class=&amp;quot;gw-email-detail&amp;quot;&amp;gt;검색 결과가 더 없습니다.&amp;lt;/div&amp;gt;&amp;#x27;;
 form.insertAdjacentElement(&amp;#x27;afterend&amp;#x27;,result);
 form.addEventListener(&amp;#x27;submit&amp;#x27;,function(){result.hidden=!(&amp;#x27;recruit@gwisimudam.example&amp;#x27;===input.value.trim().toLowerCase()||&amp;#x27;서이현&amp;#x27;===input.value.trim());document.body.classList.toggle(&amp;#x27;gw-email-results-active&amp;#x27;,!result.hidden);});
 })();&amp;lt;/script&amp;gt;&amp;lt;/body&amp;gt;&amp;lt;/html&amp;gt;
@@ -6822,13 +6823,13 @@ body.gw-desktop-active.gw-company-open > .retro-browser-content > * {max-width:1
  scan();document.getElementById('gw-clue-search-frame')?.addEventListener('load',scan);document.getElementById('gw-desktop-frame')?.addEventListener('load',scan);
 })();
 </script>
-<!-- Phone clue dialogue: image-based chat.png layout from game1, isolated from search. -->
+<!-- Phone clue dialogue: image-based images/chat.png layout from game1, isolated from search. -->
 <style id="gw-phone-dialogue-style">
 #gw-phone-dialogue-layer{position:fixed;inset:0;z-index:2147483646;display:none;pointer-events:none;font-family:'Galmuri11',monospace}
 #gw-phone-dialogue-layer.gw-visible{display:block}
 #gw-phone-dialogue-layer.gw-visible.gw-wrong-step,#gw-phone-dialogue-layer.gw-visible.gw-special-step{pointer-events:auto;cursor:pointer}
 #gw-phone-dialogue-box{position:absolute;left:50%;bottom:0;width:min(96vw,1250px);aspect-ratio:2048/684;transform:translate(-50%,8%);color:#f6f2eb;text-shadow:1px 2px 0 #111;animation:gwPhoneSlide .48s cubic-bezier(.22,1,.36,1) both}
-#gw-phone-dialogue-box>img{display:block;width:100%;height:100%;image-rendering:pixelated}
+#gw-phone-dialogue-box>img:first-child{display:block;width:100%;height:100%;image-rendering:pixelated}
 #gw-phone-dialogue-name{position:absolute;left:20%;top:25%;width:15%;text-align:center;font-size:clamp(11px,1.35vw,18px)}
 #gw-phone-dialogue-text{position:absolute;left:24%;top:43%;font-size:clamp(13px,1.65vw,23px);letter-spacing:.02em;white-space:pre-line}
 #gw-phone-choice{position:absolute;right:calc((100vw - min(96vw,1250px))/2 + 56px);bottom:clamp(165px,24vw,320px);width:clamp(210px,22vw,285px);padding:10px 9px;background:#292929;border:4px solid #e9e9e9;outline:3px solid #171717;box-shadow:inset 3px 3px 0 #777,inset -3px -3px 0 #101010,5px 5px 0 #111;pointer-events:auto;animation:gwPhoneChoice .16s steps(3,end) both}
@@ -6848,7 +6849,7 @@ body.gw-desktop-active.gw-company-open > .retro-browser-content > * {max-width:1
 @media(max-width:600px){#gw-phone-dialogue-box{width:115vw}#gw-phone-dialogue-name{font-size:10px}#gw-phone-dialogue-text{font-size:12px}#gw-phone-choice{right:calc((100vw - 115vw)/2 + 56px);bottom:27vw;width:210px}}
 </style>
 <div aria-hidden="true" aria-label="전화 선택" aria-modal="true" id="gw-phone-dialogue-layer" role="dialog">
-<div id="gw-phone-dialogue-box"><img alt="" src="chat.png"/><span id="gw-phone-dialogue-name">-</span><span id="gw-phone-dialogue-text">(전화할까?)</span></div>
+<div id="gw-phone-dialogue-box"><img alt="" src="images/chat.png"/><img class="gw-player-portrait" src="images/c_1.png" alt="캐릭터 프로필"><span id="gw-phone-dialogue-name">-</span><span id="gw-phone-dialogue-text">(전화할까?)</span></div>
 <div aria-label="전화할까? 선택" id="gw-phone-choice" role="group">
 <button data-phone-choice="call" type="button"><span class="gw-phone-cursor">▶</span><span>전화한다</span></button>
 <button data-phone-choice="cancel" type="button"><span class="gw-phone-cursor">▶</span><span>하지 않는다.</span></button>
@@ -6873,7 +6874,7 @@ body.gw-desktop-active.gw-company-open > .retro-browser-content > * {max-width:1
    const now=dotAudio.currentTime,osc=dotAudio.createOscillator(),gain=dotAudio.createGain(),filter=dotAudio.createBiquadFilter();
    osc.type='triangle';osc.frequency.setValueAtTime(175,now);osc.frequency.exponentialRampToValueAtTime(115,now+0.075);
    filter.type='lowpass';filter.frequency.value=550;
-   gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.065,now+0.006);
+   gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.085,now+0.006);
    gain.gain.exponentialRampToValueAtTime(0.0001,now+0.095);
    osc.connect(filter);filter.connect(gain);gain.connect(dotAudio.destination);
    osc.start(now);osc.stop(now+0.105);
@@ -6980,8 +6981,8 @@ body.gw-desktop-active.gw-company-open > .retro-browser-content > * {max-width:1
    const osc=ctx.createOscillator(),gain=ctx.createGain();
    osc.type='sine';osc.frequency.setValueAtTime(freq,at);
    gain.gain.setValueAtTime(0.0001,at);
-   gain.gain.exponentialRampToValueAtTime(0.075,at+0.025);
-   gain.gain.setValueAtTime(0.075,at+ringDuration-0.05);
+   gain.gain.exponentialRampToValueAtTime(0.065,at+0.025);
+   gain.gain.setValueAtTime(0.065,at+ringDuration-0.05);
    gain.gain.exponentialRampToValueAtTime(0.0001,at+ringDuration);
    osc.connect(gain);gain.connect(ctx.destination);
    osc.start(at);osc.stop(at+ringDuration+0.015);
@@ -7020,16 +7021,18 @@ body.gw-desktop-active.gw-company-open > .retro-browser-content > * {max-width:1
  const endTwoText=endTwoScreen.querySelector('#gw-end-two-text');
  const endTwoContent='END #2\n조사는 신중하게';
  let endTwoStarted=false,endTwoTypingFinished=false,endTwoTypingTimer=null;
+ let endTwoNoiseBuffer=null;
  function endTwoTypingSound(){
   try{
    const ctx=window.__gwEndTwoAudio||(window.__gwEndTwoAudio=new (window.AudioContext||window.webkitAudioContext)());
    if(ctx.state==='suspended')ctx.resume();
    const now=ctx.currentTime,duration=.025;
-   const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate),data=buffer.getChannelData(0);
-   for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,4);
+   const buffer=endTwoNoiseBuffer || ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate),data=buffer.getChannelData(0);
+   if(!endTwoNoiseBuffer) for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,4);
+   endTwoNoiseBuffer=buffer;
    const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
    source.buffer=buffer;filter.type='bandpass';filter.frequency.value=1600+Math.random()*400;filter.Q.value=.8;
-   gain.gain.setValueAtTime(.021,now);gain.gain.exponentialRampToValueAtTime(.0006,now+duration);
+   gain.gain.setValueAtTime(.084,now);gain.gain.exponentialRampToValueAtTime(.0006,now+duration);
    source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start(now);source.stop(now+duration);
   }catch(_){}
  }
@@ -7239,11 +7242,11 @@ body.gw-desktop-active.gw-company-open > .retro-browser-content > * {max-width:1
   doc.head.appendChild(style);
   const article=doc.createElement('article');
   article.className='gw-gx-article';
-  article.innerHTML=`<header class="gw-gx-article-header"><h2>서울시 XX구 <span class="gw-gx-known">GX 편의점</span> 오픈!</h2></header><div class="gw-gx-article-grid"><div class="gw-gx-article-copy"><div class="gw-gx-article-lead">늦은 밤에도 불을 밝히고 있는 <span class="gw-gx-known">GX 편의점</span>, 다양한 방문객의 발길이 이어지고 있다.</div><div class="gw-gx-article-body"><p>서울시 XX구에 3일전 늦은 시간에도 운영을 하는 24시간 편의점이 오픈을 했다.</p><p><span class="gw-gx-known">GX 편의점</span>은 다른 편의점과 다르게 자신만의 기업 상품들을 판매하고 있으면 제일 유명한 제품은 '<span class="gw-gx-new-clue" role="button" tabindex="0">슬라임 감자칩</span>' 이다.</p><p>슬라임 감자칩의 특이한 식감 때문에 특히 인기를 끌고 있는 상품이다. 관계자는 앞으로도 더 좋은 상품을 만들겠다고 약속 했다.</p></div></div><figure class="gw-gx-article-figure"><img src="web2.png" alt="GX 편의점 기사 이미지"></figure></div>`;
+  article.innerHTML=`<header class="gw-gx-article-header"><h2>서울시 XX구 <span class="gw-gx-known">GX 편의점</span> 오픈!</h2></header><div class="gw-gx-article-grid"><div class="gw-gx-article-copy"><div class="gw-gx-article-lead">늦은 밤에도 불을 밝히고 있는 <span class="gw-gx-known">GX 편의점</span>, 다양한 방문객의 발길이 이어지고 있다.</div><div class="gw-gx-article-body"><p>서울시 XX구에 3일전 늦은 시간에도 운영을 하는 24시간 편의점이 오픈을 했다.</p><p><span class="gw-gx-known">GX 편의점</span>은 다른 편의점과 다르게 자신만의 기업 상품들을 판매하고 있으면 제일 유명한 제품은 '<span class="gw-gx-new-clue" role="button" tabindex="0">슬라임 감자칩</span>' 이다.</p><p>슬라임 감자칩의 특이한 식감 때문에 특히 인기를 끌고 있는 상품이다. 관계자는 앞으로도 더 좋은 상품을 만들겠다고 약속 했다.</p></div></div><figure class="gw-gx-article-figure"><img src="images/web2.png" alt="GX 편의점 기사 이미지"></figure></div>`;
   const gxMarkup=article.innerHTML;
-  const slimeMarkup=`<header class="gw-gx-article-header"><h2>화제의 신제품, <span class="gw-gx-known">슬라임 감자칩</span>… 소비자 반응 엇갈려</h2></header><div class="gw-gx-article-grid"><div class="gw-gx-article-copy"><div class="gw-gx-article-lead">독특한 식감으로 입소문을 탄 <span class="gw-gx-known">슬라임 감자칩</span>, 온라인에서도 관심이 이어지고 있다.</div><div class="gw-gx-article-body"><p>최근 <span class="gw-gx-known">GX 편의점</span>에서 판매 중인 자체 상품 '슬라임 감자칩'이 화제를 모으고 있다.</p><p>제품은 일반 감자칩과 달리 바삭하고 끈적한 식감에 사람들의 이목을 잡으며 SNS에도 퍼지고 있다. 일부 구매자는 색다른 맛에 긍정적인 반응을 보였지만, 다른 구매자들은 낯선 식감에 당황했다는 후기를 남겼다.</p><p>하지만 제품 내에 이상한 <span class="gw-gx-green-clue" role="button" tabindex="0">초록 점유질</span>이 발견 되어 SNS에서 화재를 일으키고 있다. 판매처 측은 제품의 안전에 대해 추가 검토를 준비 중이라고 밝혔다.</p></div></div><figure class="gw-gx-article-figure"><img src="web3.png" alt="슬라임 감자칩 관련 뉴스 이미지"></figure></div>`;
-  const greenMarkup=`<div class="gw-urban-top"><div class="gw-urban-logo">괴담 게시판</div><div class="gw-urban-small">익명 괴담 아카이브 / 접속자 013</div></div><div class="gw-urban-nav">괴담 게시판　│　제보 게시판　│　미확인 현상　│　방문자 흔적</div><div class="gw-urban-content"><div class="gw-urban-crumb">HOME &gt; 미확인 현상 &gt; 제보 게시판</div><h2 class="gw-urban-title">[제보] <span class="gw-urban-collected-keyword">GX 편의점</span> 감자칩에서 나온 <span class="gw-urban-collected-keyword">초록 점유질</span>, 저만 본 건가요?</h2><div class="gw-urban-meta">작성자 : 이름없는손님　│　작성 시각 : 02:17　│　조회 284　│　댓글 04</div><div class="gw-urban-post"><div class="gw-urban-story"><p>며칠 전에 새로 생긴 <span class="gw-urban-collected-keyword">GX 편의점</span>에서 <span class="gw-urban-collected-keyword">슬라임 감자칩</span>을 샀습니다. 처음에는 그냥 특이한 과자인 줄 알았어요.</p><p>그런데 봉지를 뜯고 조금 먹다 보니 감자칩 사이에 초록색의 끈적한 물질이 묻어 있었습니다. 빛을 비추면 아주 미세하게 움직이는 것처럼 보였고, 손가락으로 떼어내려 해도 쉽게 떨어지지 않았습니다.</p><p>이상한 건 봉지를 버리고 나서도 손에서 낯선 냄새가 계속 났다는 겁니다. 비슷한 경험을 하신 분이 있다면 댓글 남겨주세요.</p><p class="gw-urban-warning">※ 이 글은 작성자의 개인 제보이며 사실 여부는 확인되지 않았습니다.</p></div><div class="gw-urban-image"><img src="web4.png" alt="초록 점유질 괴담 제보 이미지" style="display:block;width:100%;height:auto;object-fit:contain;"></div></div><div class="gw-urban-comments"><strong>댓글 04</strong><div class="gw-urban-comment">익명01 │ 저도 그 과자에서 비슷한 걸 봤어요. 색이 너무 선명했음.</div><div class="gw-urban-comment">익명02 │ 사진은 없나요? 글만 봐서는 모르겠네요.</div><div class="gw-urban-comment">삭제된 사용자 │ 관리자에 의해 삭제된 댓글입니다.</div><div class="gw-urban-comment">익명 04 │ 그 편의점에 <span class="gw-shaman-clue" role="button" tabindex="0">무당</span>들 많이 가는거 봄</div></div></div>`;
-  const shamanMarkup=`<div class="gw-dict-brand"><span class="gw-dict-logo">가온 사전</span><span class="gw-dict-tag">국어사전 · 단어 정보</span></div><div class="gw-dict-breadcrumb">사전 홈 &gt; 국어 &gt; 무당</div><div class="gw-dict-heading"><div><div class="gw-dict-category">명사 · 민속</div><h2><span class="gw-shaman-dict-word">무당</span> <small>[무ː당]</small></h2></div><img class="gw-dict-index-image" src="web5.png" alt="무당 관련 8비트 신당 일러스트" width="96" height="96"></div><div class="gw-dict-definition"><div class="gw-dict-definition-title"><span class="gw-dict-number">01</span><strong>뜻풀이</strong></div><p>신령을 섬기며 굿이나 점을 통해 사람들의 길흉화복을 알아보거나 복을 빌고 재앙을 막는 일을 하는 사람.</p><div class="gw-dict-related"><span>관련어</span> 무속인 · 무속 · 굿 · 신령</div></div><div class="gw-dict-examples"><h3>사용 예시</h3><p><span>예문 1</span> 마을 사람들은 무당에게 굿을 부탁했다.</p><p><span>예문 2</span> 무당은 신령에게 마을의 평안을 빌었다.</p></div><div class="gw-dict-foot">※ 일반적인 국어사전식 설명으로, 특정 사건이나 인물에 관한 정보는 포함하지 않습니다.</div>`;
+  const slimeMarkup=`<header class="gw-gx-article-header"><h2>화제의 신제품, <span class="gw-gx-known">슬라임 감자칩</span>… 소비자 반응 엇갈려</h2></header><div class="gw-gx-article-grid"><div class="gw-gx-article-copy"><div class="gw-gx-article-lead">독특한 식감으로 입소문을 탄 <span class="gw-gx-known">슬라임 감자칩</span>, 온라인에서도 관심이 이어지고 있다.</div><div class="gw-gx-article-body"><p>최근 <span class="gw-gx-known">GX 편의점</span>에서 판매 중인 자체 상품 '슬라임 감자칩'이 화제를 모으고 있다.</p><p>제품은 일반 감자칩과 달리 바삭하고 끈적한 식감에 사람들의 이목을 잡으며 SNS에도 퍼지고 있다. 일부 구매자는 색다른 맛에 긍정적인 반응을 보였지만, 다른 구매자들은 낯선 식감에 당황했다는 후기를 남겼다.</p><p>하지만 제품 내에 이상한 <span class="gw-gx-green-clue" role="button" tabindex="0">초록 점유질</span>이 발견 되어 SNS에서 화재를 일으키고 있다. 판매처 측은 제품의 안전에 대해 추가 검토를 준비 중이라고 밝혔다.</p></div></div><figure class="gw-gx-article-figure"><img src="images/web3.png" alt="슬라임 감자칩 관련 뉴스 이미지"></figure></div>`;
+  const greenMarkup=`<div class="gw-urban-top"><div class="gw-urban-logo">괴담 게시판</div><div class="gw-urban-small">익명 괴담 아카이브 / 접속자 013</div></div><div class="gw-urban-nav">괴담 게시판　│　제보 게시판　│　미확인 현상　│　방문자 흔적</div><div class="gw-urban-content"><div class="gw-urban-crumb">HOME &gt; 미확인 현상 &gt; 제보 게시판</div><h2 class="gw-urban-title">[제보] <span class="gw-urban-collected-keyword">GX 편의점</span> 감자칩에서 나온 <span class="gw-urban-collected-keyword">초록 점유질</span>, 저만 본 건가요?</h2><div class="gw-urban-meta">작성자 : 이름없는손님　│　작성 시각 : 02:17　│　조회 284　│　댓글 04</div><div class="gw-urban-post"><div class="gw-urban-story"><p>며칠 전에 새로 생긴 <span class="gw-urban-collected-keyword">GX 편의점</span>에서 <span class="gw-urban-collected-keyword">슬라임 감자칩</span>을 샀습니다. 처음에는 그냥 특이한 과자인 줄 알았어요.</p><p>그런데 봉지를 뜯고 조금 먹다 보니 감자칩 사이에 초록색의 끈적한 물질이 묻어 있었습니다. 빛을 비추면 아주 미세하게 움직이는 것처럼 보였고, 손가락으로 떼어내려 해도 쉽게 떨어지지 않았습니다.</p><p>이상한 건 봉지를 버리고 나서도 손에서 낯선 냄새가 계속 났다는 겁니다. 비슷한 경험을 하신 분이 있다면 댓글 남겨주세요.</p><p class="gw-urban-warning">※ 이 글은 작성자의 개인 제보이며 사실 여부는 확인되지 않았습니다.</p></div><div class="gw-urban-image"><img src="images/web4.png" alt="초록 점유질 괴담 제보 이미지" style="display:block;width:100%;height:auto;object-fit:contain;"></div></div><div class="gw-urban-comments"><strong>댓글 04</strong><div class="gw-urban-comment">익명01 │ 저도 그 과자에서 비슷한 걸 봤어요. 색이 너무 선명했음.</div><div class="gw-urban-comment">익명02 │ 사진은 없나요? 글만 봐서는 모르겠네요.</div><div class="gw-urban-comment">삭제된 사용자 │ 관리자에 의해 삭제된 댓글입니다.</div><div class="gw-urban-comment">익명 04 │ 그 편의점에 <span class="gw-shaman-clue" role="button" tabindex="0">무당</span>들 많이 가는거 봄</div></div></div>`;
+  const shamanMarkup=`<div class="gw-dict-brand"><span class="gw-dict-logo">가온 사전</span><span class="gw-dict-tag">국어사전 · 단어 정보</span></div><div class="gw-dict-breadcrumb">사전 홈 &gt; 국어 &gt; 무당</div><div class="gw-dict-heading"><div><div class="gw-dict-category">명사 · 민속</div><h2><span class="gw-shaman-dict-word">무당</span> <small>[무ː당]</small></h2></div><img class="gw-dict-index-image" src="images/web5.png" alt="무당 관련 8비트 신당 일러스트" width="96" height="96"></div><div class="gw-dict-definition"><div class="gw-dict-definition-title"><span class="gw-dict-number">01</span><strong>뜻풀이</strong></div><p>신령을 섬기며 굿이나 점을 통해 사람들의 길흉화복을 알아보거나 복을 빌고 재앙을 막는 일을 하는 사람.</p><div class="gw-dict-related"><span>관련어</span> 무속인 · 무속 · 굿 · 신령</div></div><div class="gw-dict-examples"><h3>사용 예시</h3><p><span>예문 1</span> 마을 사람들은 무당에게 굿을 부탁했다.</p><p><span>예문 2</span> 무당은 신령에게 마을의 평안을 빌었다.</p></div><div class="gw-dict-foot">※ 일반적인 국어사전식 설명으로, 특정 사건이나 인물에 관한 정보는 포함하지 않습니다.</div>`;
   form.insertAdjacentElement('afterend',article);
   function clear(){doc.body.classList.remove('gw-gx-article-active','gw-urban-search-active');article.classList.remove('gw-urban-board','gw-shaman-dictionary');}
   function update(){
@@ -7606,13 +7609,13 @@ html.gw-first-toast-locked #investigation-note .note-content { pointer-events:no
 #gw-company-first-dialogue{position:fixed;inset:0;z-index:2147483647;display:none;cursor:pointer;touch-action:manipulation}
 #gw-company-first-dialogue.gw-active{display:block}
 #gw-company-first-dialogue .gw-first-chat{position:absolute;left:50%;bottom:0;width:min(96vw,1250px);aspect-ratio:2048/684;transform:translate(-50%,8%);color:#f6f2eb;text-shadow:1px 2px 0 #111;font-family:'Galmuri11',monospace!important;animation:jobDialogueSlideUp .48s cubic-bezier(.22,1,.36,1) both}
-#gw-company-first-dialogue .gw-first-chat>img{display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#gw-company-first-dialogue .gw-first-chat>img:first-child{display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 #gw-company-first-dialogue .gw-first-name{position:absolute;left:20%;top:25%;width:15%;text-align:center;font-size:clamp(11px,1.35vw,18px)}
 #gw-company-first-dialogue .gw-first-text{position:absolute;left:24%;top:43%;font-size:clamp(13px,1.65vw,23px);white-space:pre-line}
 @media(max-width:600px){#gw-company-first-dialogue .gw-first-chat{width:115vw}#gw-company-first-dialogue .gw-first-name{font-size:10px}#gw-company-first-dialogue .gw-first-text{font-size:12px}}
 </style>
 <div id="gw-company-first-dialogue" role="dialog" aria-modal="true" aria-label="회사 홈페이지 첫 안내" aria-hidden="true" tabindex="-1">
- <div class="gw-first-chat"><img src="chat.png" alt=""><span class="gw-first-name">-</span><span class="gw-first-text">일단 정보를 찾자.</span></div>
+ <div class="gw-first-chat"><img src="images/chat.png" alt=""><img class="gw-player-portrait" src="images/c_1.png" alt="캐릭터 프로필"><span class="gw-first-name">-</span><span class="gw-first-text">일단 정보를 찾자.</span></div>
 </div>
 <script id="gw-company-first-dialogue-script">
 (function(){
@@ -7733,7 +7736,7 @@ html.gw-first-toast-locked #investigation-note .note-content { pointer-events:no
   css.textContent += '.gw-chairman-search-profile .gw-shaman-person-profile{border-top:3px solid #777b76;margin-top:42px;padding-top:38px}.gw-chairman-search-profile .gw-shaman-person-note{margin-top:22px;padding:16px 20px;border:2px solid #aaa9a0;background:#f1efe7;font-size:14px;line-height:1.85}.gw-chairman-search-profile .gw-shaman-person-note p{border:0;padding:8px 0 0}.gw-chairman-search-profile .gw-shaman-person-note strong{font-size:16px}';
   doc.head.appendChild(css);
   const panel=doc.createElement('section');panel.className='gw-chairman-search-profile';panel.hidden=true;
-  panel.innerHTML='<div class="gw-email-top"><img class="gw-email-image" src="web6.png" alt="이무현 회장 프로필 사진"><div class="gw-email-copy"><h2>귀시무담 컴퍼니 회장 | <span class="gw-chairman-clue" role="button" tabindex="0">이무현</span></h2><p>소속 | 귀시무담 컴퍼니<br>직책 | 회장<br>담당 | 경영 총괄<br><br>귀시무담 컴퍼니의 설립과 운영을 총괄합니다.<br>시장의 균형을 유지하고 모든 부서가 같은 방향으로 움직일 수 있도록 최종 의사결정을 담당합니다.</p></div></div><div class="gw-shaman-person-profile"><div class="gw-email-top"><img class="gw-email-image" src="web7.png" alt="무속인 한서령 인물 사진"><div class="gw-email-copy"><h2>무속인 | <span class="gw-seoryeong-name-clue" role="button" tabindex="0" aria-label="한서령 단서 수집">한서령</span></h2><p>연락처 | <span class="gw-seoryeong-phone-clue" role="button" tabindex="0" aria-label="한서령 연락처 수집">010-XXXX-XXXX</span><br>이메일 | seoryeong@example.com<br>제보 사이트 | <a href="https://example.com/tipoff" target="_blank" rel="noopener noreferrer">https://example.com/tipoff</a></p></div></div></div><div class="gw-email-detail">검색 결과가 더 없습니다.</div>';
+  panel.innerHTML='<div class="gw-email-top"><img class="gw-email-image" src="images/web6.png" alt="이무현 회장 프로필 사진"><div class="gw-email-copy"><h2>귀시무담 컴퍼니 회장 | <span class="gw-chairman-clue" role="button" tabindex="0">이무현</span></h2><p>소속 | 귀시무담 컴퍼니<br>직책 | 회장<br>담당 | 경영 총괄<br><br>귀시무담 컴퍼니의 설립과 운영을 총괄합니다.<br>시장의 균형을 유지하고 모든 부서가 같은 방향으로 움직일 수 있도록 최종 의사결정을 담당합니다.</p></div></div><div class="gw-shaman-person-profile"><div class="gw-email-top"><img class="gw-email-image" src="images/web7.png" alt="무속인 한서령 인물 사진"><div class="gw-email-copy"><h2>무속인 | <span class="gw-seoryeong-name-clue" role="button" tabindex="0" aria-label="한서령 단서 수집">한서령</span></h2><p>연락처 | <span class="gw-seoryeong-phone-clue" role="button" tabindex="0" aria-label="한서령 연락처 수집">010-XXXX-XXXX</span><br>이메일 | seoryeong@example.com<br>제보 사이트 | <a href="https://example.com/tipoff" target="_blank" rel="noopener noreferrer">https://example.com/tipoff</a></p></div></div></div><div class="gw-email-detail">검색 결과가 더 없습니다.</div>';
   form.insertAdjacentElement('afterend',panel);
   const nameKey='gw-clue-seoryeong-name-v1';
   const nameCollected=()=>{try{return window.__gwVolatileStorage?.getItem(nameKey)==='1'}catch(_){return false}};
@@ -7782,7 +7785,7 @@ html.gw-first-toast-locked #investigation-note .note-content { pointer-events:no
 #gw-masked-phone-layer{position:fixed;inset:0;z-index:2147483646;display:none;pointer-events:none;font-family:'Galmuri11',monospace}
 #gw-masked-phone-layer.gw-visible{display:block}
 #gw-masked-phone-box{position:absolute;left:50%;bottom:0;width:min(96vw,1250px);aspect-ratio:2048/684;transform:translate(-50%,8%);color:#f6f2eb;text-shadow:1px 2px 0 #111;animation:gwPhoneSlide .48s cubic-bezier(.22,1,.36,1) both}
-#gw-masked-phone-box>img{display:block;width:100%;height:100%;image-rendering:pixelated}
+#gw-masked-phone-box>img:first-child{display:block;width:100%;height:100%;image-rendering:pixelated}
 #gw-masked-phone-name{position:absolute;left:20%;top:25%;width:15%;text-align:center;font-size:clamp(11px,1.35vw,18px)}
 #gw-masked-phone-text{position:absolute;left:24%;top:43%;font-size:clamp(13px,1.65vw,23px);white-space:pre-line}
 #gw-masked-phone-choice{position:absolute;right:calc((100vw - min(96vw,1250px))/2 + 56px);bottom:clamp(165px,24vw,320px);width:clamp(210px,22vw,285px);padding:10px 9px;background:#292929;border:4px solid #e9e9e9;outline:3px solid #171717;box-shadow:inset 3px 3px 0 #777,inset -3px -3px 0 #101010,5px 5px 0 #111;pointer-events:auto;animation:gwPhoneChoice .16s steps(3,end) both}
@@ -7804,7 +7807,7 @@ html.gw-first-toast-locked #investigation-note .note-content { pointer-events:no
 </style>
 <div id="gw-sentence-builder" aria-label="문장 조합"><div class="gw-sentence-title">단어를 선택해서 문장을 완성하자.</div><div class="gw-sentence-line">(<span id="gw-sentence-slot">?</span>)의 논란에 대해서<br>궁금한 점이 있습니다.</div><button type="button" id="gw-sentence-speak" disabled>말하기</button></div>
 <div id="gw-masked-phone-layer" role="dialog" aria-modal="true" aria-label="한서령 전화 선택" aria-hidden="true">
- <div id="gw-masked-phone-box"><img src="chat.png" alt=""><span id="gw-masked-phone-name">-</span><span id="gw-masked-phone-text">(전화할까?)</span></div>
+ <div id="gw-masked-phone-box"><img src="images/chat.png" alt=""><img class="gw-player-portrait" src="images/c_1.png" alt="캐릭터 프로필"><span id="gw-masked-phone-name">-</span><span id="gw-masked-phone-text">(전화할까?)</span></div>
  <div id="gw-masked-phone-choice" role="group" aria-label="전화할까? 선택">
   <button type="button" data-masked-choice="call"><span class="gw-phone-cursor">▶</span><span>전화한다</span></button>
   <button type="button" data-masked-choice="cancel"><span class="gw-phone-cursor">▶</span><span>하지 않는다.</span></button>
@@ -7858,8 +7861,8 @@ html.gw-first-toast-locked #investigation-note .note-content { pointer-events:no
    for(let n=0;n<3;n++)for(const freq of [440,480]){
     const at=start+n*1.75,duration=1.05,osc=ctx.createOscillator(),gain=ctx.createGain();
     osc.type='sine';osc.frequency.setValueAtTime(freq,at);
-    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.075,at+.025);
-    gain.gain.setValueAtTime(.075,at+duration-.05);gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.065,at+.025);
+    gain.gain.setValueAtTime(.065,at+duration-.05);gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
     osc.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+duration+.015);
    }
    const pickup=start+4.79;
@@ -7960,5 +7963,30 @@ html.gw-first-toast-locked #investigation-note .note-content { pointer-events:no
 })();
 </script>
 
+<style id="gw-player-portrait-style">
+.gw-player-portrait {
+      position: absolute; left: 6.2%; top: 30.2%;
+      width: 12.9%; height: 39.1%;
+      object-fit: cover; object-position: center 31%;
+      image-rendering: pixelated; pointer-events: none;
+     }
+.gw-player-portrait[hidden], .game-dialogue-portrait[hidden]{display:none!important}
+</style>
+<script id="gw-player-portrait-sync">
+(function(){
+ const pairs=[['#gw-phone-dialogue-box','#gw-phone-dialogue-name'],['#gw-masked-phone-box','#gw-masked-phone-name'],['.gw-first-chat','.gw-first-name'],['#investigation-dialogue','.game-dialogue-name']];
+ for(const [boxSelector,nameSelector] of pairs){
+  const box=document.querySelector(boxSelector);if(!box)continue;
+  const name=box.querySelector(nameSelector),portrait=box.querySelector('.gw-player-portrait,.game-dialogue-portrait');if(!name||!portrait)continue;
+  const sync=()=>{
+   const speaker=name.textContent.trim();
+   const src=speaker==='-'?'images/c_1.png':speaker==='이무현'?'images/c_2.png':speaker==='한서령'?'images/c_2_2.png':speaker==='서이현'?'images/c_3.png':null;
+   portrait.hidden=!src;
+   if(src&&portrait.getAttribute('src')!==src)portrait.setAttribute('src',src);
+  };
+  sync();new MutationObserver(sync).observe(name,{childList:true,characterData:true,subtree:true});
+ }
+})();
+</script>
 </body>
 </html>

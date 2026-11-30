@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d0e16;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif}canvas{display:block;width:100%;height:100%;image-rendering:auto;touch-action:none}.hud{position:fixed;top:18px;left:18px;padding:12px 15px;border:1px solid #ffffff30;border-radius:12px;background:#0d1020bc;color:#f2e8d8;backdrop-filter:blur(9px);font-size:13px;line-height:1.7;pointer-events:none}.hud strong{font-size:15px}.hud small{color:#bdb9b7}.help{position:fixed;right:18px;top:18px;display:flex;gap:8px}button{border:1px solid #ffffff4a;background:#101524d9;color:#fff;padding:9px 12px;border-radius:9px;cursor:pointer;font:inherit}button:hover{background:#263149}button:focus-visible{outline:2px solid #f5c47a;outline-offset:2px}.notice{display:none;position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:9px 14px;background:#0e1220e0;border:1px solid #ffffff35;color:#f4e8d7;border-radius:10px;font-size:12px;white-space:nowrap;pointer-events:none}.touch{position:fixed;left:20px;bottom:25px;display:none;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:3px;user-select:none}.touch button{padding:0;font-size:20px;touch-action:none}.touch .up{grid-column:2;grid-row:1}.touch .left{grid-column:1;grid-row:2}.touch .down{grid-column:2;grid-row:2}.touch .right{grid-column:3;grid-row:2}@media(pointer:coarse){.touch{display:grid}.notice{bottom:12px;left:auto;right:14px;transform:none;font-size:10px}.hud{font-size:11px;padding:8px 10px}.help{right:10px;top:10px}.help button{font-size:11px;padding:7px}}
 
-/* game1.html의 chat.png 기반 대화창 구성과 위치를 그대로 적용 */
+/* game1.html의 images/chat.png 기반 대화창 구성과 위치를 그대로 적용 */
 .board-dialog{position:fixed;left:50%;bottom:0;width:min(96vw,1250px);aspect-ratio:2048 / 684;transform:translate(-50%,8%);z-index:20;color:#f6f2eb;text-shadow:1px 2px 0 #111;font-family:'Galmuri11',monospace;cursor:pointer;user-select:none}
 .board-dialog[hidden]{display:none}
 .board-dialog:not([hidden]){animation:boardSlideUp .48s cubic-bezier(.22,1,.36,1) both}
@@ -62,7 +62,7 @@
 <canvas id="game" aria-label="키보드 또는 클릭으로 캐릭터를 이동하는 게임 지도"></canvas>
 <div class="notice" id="notice" aria-live="polite"></div>
 <div class="touch" aria-label="화면 이동 버튼"><button class="up" data-dir="up" aria-label="위로">▲</button><button class="left" data-dir="left" aria-label="왼쪽">◀</button><button class="down" data-dir="down" aria-label="아래">▼</button><button class="right" data-dir="right" aria-label="오른쪽">▶</button></div>
-<div id="boardDialog" class="board-dialog" role="dialog" aria-label="근무 수칙" hidden><img class="board-dialog-bg" src="chat.png" alt=""><img class="board-dialog-portrait" src="c_1.png" alt="캐릭터 프로필"><span class="board-speaker">-</span><span id="boardLine" class="board-line"></span></div>
+<div id="boardDialog" class="board-dialog" role="dialog" aria-label="근무 수칙" hidden><img class="board-dialog-bg" src="images/chat.png" alt=""><img class="board-dialog-portrait" src="images/c_1.png" alt="캐릭터 프로필"><span class="board-speaker">-</span><span id="boardLine" class="board-line"></span></div>
 <div id="trashChoices" class="trash-choices" role="group" aria-label="쓰레기통 조사 선택" hidden><button class="choice-option is-selected" type="button" data-trash="search"><span class="choice-cursor">▶</span><span>뒤져본다.</span></button><button class="choice-option" type="button" data-trash="leave"><span class="choice-cursor">▶</span><span>관둔다.</span></button></div>
 <div id="storageChoices" class="trash-choices" role="group" aria-label="창고 문 선택" hidden><button class="choice-option is-selected" type="button" data-storage="open"><span class="choice-cursor">▶</span><span>열쇠를 사용한다.</span></button><button class="choice-option" type="button" data-storage="cancel"><span class="choice-cursor">▶</span><span>그만둔다.</span></button></div>
 <div id="chairChoices" class="trash-choices" role="group" aria-label="회장실 문 선택" hidden><button class="choice-option is-selected" type="button" data-chair="open"><span class="choice-cursor">▶</span><span>연다.</span></button><button class="choice-option" type="button" data-chair="cancel"><span class="choice-cursor">▶</span><span>관둔다.</span></button></div>
@@ -70,10 +70,10 @@
 <script>
 'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const image=new Image(); image.src='./map_1.png';
+const image=new Image(); image.src='images/map_1.png';
 let MAP_W=1774,MAP_H=887;
 let scene=1;
-/* 좌표는 map_1.png 원본 픽셀 기준입니다.
+/* 좌표는 images/map_1.png 원본 픽셀 기준입니다.
    walkable: 캐릭터 발 위치가 들어갈 수 있는 다각형
    blocked: 화단·나무·벤치·시설물 등의 충돌 사각형
    F3 또는 '충돌 표시' 버튼으로 실제 구역을 확인하며 편집하세요. */
@@ -170,11 +170,11 @@ const thirdBlocked=[
 ];
 const player={x:932,y:558,dir:'up',walk:0,radius:10};
 // 건물 정문 이벤트: 이미지 원본 좌표 기준. 필요하면 범위를 조절하세요.
-const door={x1:854,y1:270,x2:1017,y2:330,approachX:936,approachY:352,range:85};
+const door={x1:880,y1:190,x2:1017,y2:330,approachX:936,approachY:352,range:85};
 const elevator={x1:875,y1:174,x2:1008,y2:324,approachX:937,approachY:352,range:110};
-// MAP 05: 남자 화장실 (map_5.png 원본 1536×1024)
+// MAP 05: 남자 화장실 (images/map_5.png 원본 1536×1024)
 const restroomMap=new Image();
-restroomMap.src='./map_5.png';
+restroomMap.src='images/map_5.png';
 const restroomBaseW=1536,restroomBaseH=1024;
 // MAP 02 오른쪽 상단 남자 화장실 문. 문 앞 바닥에서 E로 진입.
 const mensRoomDoor={x1:1280,y1:87,x2:1380,y2:260,approachX:1325,approachY:313,range:100};
@@ -190,8 +190,8 @@ const restroomBlocked=[
   [90,906,560,110], // 아래쪽 왼쪽 벽
   [885,906,560,110] // 아래쪽 오른쪽 벽
 ];
-// MAP 06: 창고 (map_6.png 1536×1024 원본 기준)
-const storageMap=new Image();storageMap.src='./map_6.png';
+// MAP 06: 창고 (images/map_6.png 1536×1024 원본 기준)
+const storageMap=new Image();storageMap.src='images/map_6.png';
 const storageBaseW=1536,storageBaseH=1024;
 const storageExit={x1:672,y1:862,x2:870,y2:1023,approachX:769,approachY:900,range:105};
 // 실내 바닥과 하단 출입구만 통행 가능. 중앙 작업대와 벽면 수납품은 충돌.
@@ -201,6 +201,8 @@ const storageBlocked=[
  [25,120,195,565], // 왼쪽 선반 및 의복 거치대
  [1290,360,225,330], // 오른쪽 수납장 및 화분
  [510,390,625,310], // 중앙 작업대와 의자, 물품
+ [258,382,168,280], // 왼쪽 이동식 서랍장과 무구 거치대
+ [220,357,78,112], // 왼쪽 선반에서 돌출된 의복
  [38,670,420,250], // 왼쪽 아래 제단과 서랍장
  [960,688,530,235], // 오른쪽 아래 작업대와 보관함
  [80,910,568,112], // 출입구 왼쪽 하단 벽
@@ -293,7 +295,7 @@ document.addEventListener('keydown',e=>{
 },true);
 function enterStorageRoom(){
  if(doorTransitioning||scene!==3||!nearStorageDoor()||!storageKeyObtained||!storageDoorOpened)return false;
- if(!storageMap.complete||!storageMap.naturalWidth){document.getElementById('notice').textContent='map_6.png를 map.html과 같은 폴더에 넣어주세요';return false;}
+ if(!storageMap.complete||!storageMap.naturalWidth){document.getElementById('notice').textContent='images/map_6.png를 map.html과 같은 폴더에 넣어주세요';return false;}
  doorTransitioning=true;clickPath=[];keys.clear();
  scene=6;MAP_W=storageMap.naturalWidth;MAP_H=storageMap.naturalHeight;image.src=storageMap.src;
  player.x=MAP_W*768/storageBaseW;player.y=MAP_H*883/storageBaseH;
@@ -343,7 +345,7 @@ function playStorageLockedRattle(stronger=false){
   }
   const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();
   filter.type='bandpass';filter.frequency.value=stronger?1250:920;filter.Q.value=1.1;
-  gain.gain.value=.35;src.buffer=buffer;src.connect(filter);filter.connect(gain);gain.connect(ac.destination);src.start(now);
+  gain.gain.value=.24;src.buffer=buffer;src.connect(filter);filter.connect(gain);gain.connect(ac.destination);src.start(now);
  }catch(_){} // The cutscene continues even when audio is blocked.
 }
 function leaveStorageRoom(){
@@ -381,9 +383,9 @@ function updateStorageEnding(dt){
  else wasMoving=false;
 }
 let storageEndingStartY=0;
-// MAP 04: 회장실 (첨부된 map_4.png, 1536×1024)
+// MAP 04: 회장실 (첨부된 images/map_4.png, 1536×1024)
 const chairmanMap=new Image();
-chairmanMap.src='./map_4.png';
+chairmanMap.src='images/map_4.png';
 const chairmanBaseW=1536,chairmanBaseH=1024;
 const chairmanExit={x1:665,y1:946,x2:878,y2:1023,approachX:768,approachY:910,range:105};
 // 회장실의 바닥만 이동 가능. 책상·소파·수납장·제단 등은 통과 불가.
@@ -401,7 +403,7 @@ const chairmanBlocked=[
 function enterChairmanRoom(){
   if(doorTransitioning||scene!==3||!nearChairmanDoor()||!trashKeyObtained)return false;
   if(!chairmanMap.complete||!chairmanMap.naturalWidth){
-    document.getElementById('notice').textContent='map_4.png를 HTML과 같은 폴더에 넣어주세요';return false;
+    document.getElementById('notice').textContent='images/map_4.png를 HTML과 같은 폴더에 넣어주세요';return false;
   }
   playChairmanKeyUnlockSound();doorTransitioning=true;clickPath=[];keys.clear();
   scene=4;MAP_W=chairmanMap.naturalWidth;MAP_H=chairmanMap.naturalHeight;image.src=chairmanMap.src;
@@ -424,13 +426,13 @@ function leaveChairmanRoom(){
   document.title='MAP 03';doorTransitioning=false;return true;
 }
 const thirdMap=new Image();
-thirdMap.src='./map_3.png';
+thirdMap.src='images/map_3.png';
 const exitDoor={x1:650,y1:903,x2:920,y2:1008,approachX:745,approachY:870,range:105};
 // MAP 03 엘리베이터 문 (원본 이미지 좌표)
 const thirdElevator={x1:1191,y1:180,x2:1306,y2:309,approachX:1250,approachY:358,range:105};
 let doorTransitioning=false;
 const nextMap=new Image();
-nextMap.src='./map_2.png';
+nextMap.src='images/map_2.png';
 // 문 전환에만 사용하는 짧은 문 열림 효과음 (외부 음원 파일 불필요)
 let doorAudioContext;
 function playDoorOpenSound(){
@@ -453,7 +455,7 @@ function playDoorOpenSound(){
       data[i]=Math.max(-1,Math.min(1,noise*click+creak));
     }
     const source=doorAudioContext.createBufferSource();source.buffer=buffer;
-    const gain=doorAudioContext.createGain();gain.gain.value=.32;
+    const gain=doorAudioContext.createGain();gain.gain.value=.22;
     source.connect(gain);gain.connect(doorAudioContext.destination);
     source.start(now);
   }catch(err){/* 오디오가 차단되어도 맵 이동은 계속 진행 */}
@@ -503,7 +505,7 @@ function nearDoor(){
 function enterDoor(){
   if(doorTransitioning||!nearDoor())return false;
   if(!nextMap.complete||!nextMap.naturalWidth){
-    document.getElementById('notice').textContent='map_2.png를 map.html과 같은 폴더에 넣어주세요';
+    document.getElementById('notice').textContent='images/map_2.png를 map.html과 같은 폴더에 넣어주세요';
     return false;
   }
   playDoorOpenSound();
@@ -531,7 +533,7 @@ function nearMensRoom(){
 function enterMensRoom(){
   if(doorTransitioning||!nearMensRoom())return false;
   if(!restroomMap.complete||!restroomMap.naturalWidth){
-    document.getElementById('notice').textContent='map_5.png를 HTML과 같은 폴더에 넣어주세요';
+    document.getElementById('notice').textContent='images/map_5.png를 HTML과 같은 폴더에 넣어주세요';
     return false;
   }
   playDoorOpenSound();
@@ -571,7 +573,7 @@ function exitToOutdoor(){
   doorTransitioning=true;
   clickPath=[];keys.clear();
   scene=1;MAP_W=1774;MAP_H=887;
-  image.src='./map_1.png';
+  image.src='images/map_1.png';
   player.x=936;player.y=366;
   zoom=1.85;player.dir='down';player.walk=0;spriteTime=0;
   document.title='밤의 광장 | MAP 01';
@@ -607,7 +609,7 @@ function nearElevator(){
 function enterElevator(){
   if(doorTransitioning||!nearElevator())return false;
   if(!thirdMap.complete||!thirdMap.naturalWidth){
-    document.getElementById('notice').textContent='map_3.png를 map.html과 같은 폴더에 넣어주세요';
+    document.getElementById('notice').textContent='images/map_3.png를 map.html과 같은 폴더에 넣어주세요';
     return false;
   }
   playElevatorDing();
@@ -628,7 +630,7 @@ function nearThirdElevator(){
 function returnToSecondFloor(){
   if(doorTransitioning||!nearThirdElevator())return false;
   if(!nextMap.complete||!nextMap.naturalWidth){
-    document.getElementById('notice').textContent='map_2.png를 map.html과 같은 폴더에 넣어주세요';
+    document.getElementById('notice').textContent='images/map_2.png를 map.html과 같은 폴더에 넣어주세요';
     return false;
   }
   playElevatorDing();
@@ -702,7 +704,7 @@ function playTrashChoiceTick(){
   osc.type='square';
   osc.frequency.setValueAtTime(900,now);
   osc.frequency.exponentialRampToValueAtTime(510,now+0.035);
-  gain.gain.setValueAtTime(0.085,now);
+  gain.gain.setValueAtTime(0.06,now);
   gain.gain.exponentialRampToValueAtTime(0.001,now+0.045);
   osc.connect(gain);gain.connect(trashChoiceAudio.destination);
   osc.start(now);osc.stop(now+0.05);
@@ -773,7 +775,7 @@ addEventListener('keydown',e=>{
     trashChoiceButtons.find(button=>button.classList.contains('is-selected')).click();
   }
 },true);
-// MAP 03 가장 왼쪽 문: 창고. map_3.png (1774×887) 원본 좌표 기준.
+// MAP 03 가장 왼쪽 문: 창고. images/map_3.png (1774×887) 원본 좌표 기준.
 const storageDoor={x1:99,y1:167,x2:183,y2:298,approachX:141,approachY:343,range:110};
 let storageDialogIndex=-1,storageDoorOpened=false;
 const storageChoices=document.getElementById('storageChoices');
@@ -948,7 +950,7 @@ function interactDoor(){
 const spriteFrames={down:[1,2,3,4],left:[5,6,7,8],right:[9,10,11],up:[12,13,14,15]};
 const sprites={};
 for(const [dir,ids] of Object.entries(spriteFrames)){
-  sprites[dir]=ids.map(id=>{const img=new Image();img.src=`./map_c_${id}.png`;return img});
+  sprites[dir]=ids.map(id=>{const img=new Image();img.src=`images/map_c_${id}.png`;return img});
 }
 // 캐릭터의 발 위치를 기준으로 그림을 그립니다. 필요하면 크기를 변경하세요.
 const SPRITE_FPS=9;
@@ -977,7 +979,7 @@ const CELL=12;
 const gridSize=()=>[Math.ceil(MAP_W/CELL),Math.ceil(MAP_H/CELL)];
 function gridPoint(ix,iy){return {x:Math.min(MAP_W-1,ix*CELL+CELL/2),y:Math.min(MAP_H-1,iy*CELL+CELL/2)}}
 function nearestGrid(x,y){const [gw,gh]=gridSize();return [Math.max(0,Math.min(gw-1,Math.floor(x/CELL))),Math.max(0,Math.min(gh-1,Math.floor(y/CELL)))]}
-function planClickPath(tx,ty){
+function planClickPath(tx,ty,doorTarget=null){
   const [GRID_W,GRID_H]=gridSize();
   const [sx,sy]=nearestGrid(player.x,player.y);
   const start=sy*GRID_W+sx,total=GRID_W*GRID_H;
@@ -985,28 +987,40 @@ function planClickPath(tx,ty){
   const queue=new Int32Array(total);let head=0,tail=0;
   // 출발 칸은 캐릭터가 실제로 서 있는 지점이므로 탐색을 허용합니다.
   seen[start]=1;queue[tail++]=start;
-  let best=start,bestDist=Infinity;
+  let best=doorTarget?-1:start,bestDist=Infinity;
   const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
   while(head<tail){
     const id=queue[head++],gx=id%GRID_W,gy=Math.floor(id/GRID_W),pt=gridPoint(gx,gy);
     const d=(pt.x-tx)**2+(pt.y-ty)**2;
-    if(d<bestDist){bestDist=d;best=id}
+    if(d<bestDist && (!doorTarget || (canStand(pt.x,pt.y) && doorTarget(pt.x,pt.y)))){bestDist=d;best=id}
     for(const [dx,dy] of dirs){
       const nx=gx+dx,ny=gy+dy;
       if(nx<0||ny<0||nx>=GRID_W||ny>=GRID_H)continue;
       const next=ny*GRID_W+nx;if(seen[next])continue;
       const np=gridPoint(nx,ny);if(!canStand(np.x,np.y))continue;
+      const from=id===start?player:pt;
+      if(!clearSegment(from.x,from.y,np.x,np.y))continue;
       // 대각선으로 장애물 모서리를 통과하지 못하도록 제한
       if(dx&&dy){const a=gridPoint(gx+dx,gy),b=gridPoint(gx,gy+dy);if(!canStand(a.x,a.y)||!canStand(b.x,b.y))continue}
       seen[next]=1;parent[next]=id;queue[tail++]=next;
     }
   }
+  if(best<0){clickPath=[];return;}
   const reverse=[];for(let at=best;at!==start&&at!==-1;at=parent[at])reverse.push(gridPoint(at%GRID_W,Math.floor(at/GRID_W)));
   reverse.reverse();
   // 클릭한 실제 위치가 도달 가능하고 마지막 격자 칸에서 직선으로 접근 가능하면 정확한 클릭 위치까지 이동
   const end=reverse.length?reverse[reverse.length-1]:{x:player.x,y:player.y};
-  if(canStand(tx,ty)&&Math.hypot(tx-end.x,ty-end.y)<CELL*1.8&&clearSegment(end.x,end.y,tx,ty))reverse.push({x:tx,y:ty});
+  if(!doorTarget&&canStand(tx,ty)&&Math.hypot(tx-end.x,ty-end.y)<CELL*1.8&&clearSegment(end.x,end.y,tx,ty))reverse.push({x:tx,y:ty});
+  if(doorTarget && best===start){const pt=gridPoint(sx,sy);if(clearSegment(player.x,player.y,pt.x,pt.y))reverse.push(pt);}
   clickPath=reverse;
+}
+// 문 클릭 위치에 가장 가까운, 실제 도달 가능하고 상호작용 범위 안인 발 위치.
+function approachClickedDoor(d,bw,bh,x,y,limit=Infinity){
+  keys.clear();
+  planClickPath(x,y,(px,py)=>{
+    const bx=px*bw/MAP_W,by=py*bh/MAP_H;
+    return Math.abs(bx-d.approachX)<=limit-2 && Math.hypot(bx-d.approachX,by-d.approachY)<=d.range-2;
+  });
 }
 function clearSegment(x1,y1,x2,y2){const n=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/4));for(let i=1;i<=n;i++){const t=i/n;if(!canStand(x1+(x2-x1)*t,y1+(y2-y1)*t))return false}return true}
 canvas.addEventListener('pointerdown',e=>{
@@ -1023,47 +1037,43 @@ canvas.addEventListener('pointerdown',e=>{
   const y=camY+(e.clientY-rect.top)/rect.height*viewH/zoom;
   // 문 자체를 클릭한 경우: 캐릭터가 문 앞에 있을 때만 맵을 전환합니다.
   if(scene===1&&x>=door.x1&&x<=door.x2&&y>=door.y1&&y<=door.y2){
-    if(nearDoor())enterDoor();
-    else document.getElementById('notice').textContent='문 앞까지 이동한 뒤 E키를 누르거나 문을 클릭하세요';
+    if(nearDoor()) enterDoor(); else approachClickedDoor(door,1774,887,x,y);
     return;
   }
   if(scene===2){
     const bx=x*indoorBaseW/MAP_W,by=y*indoorBaseH/MAP_H;
     if(bx>=mensRoomDoor.x1&&bx<=mensRoomDoor.x2&&by>=mensRoomDoor.y1&&by<=mensRoomDoor.y2){
-      if(nearMensRoom())enterMensRoom();
+      if(nearMensRoom()) enterMensRoom(); else approachClickedDoor(mensRoomDoor,indoorBaseW,indoorBaseH,x,y);
       return;
     }
     if(bx>=elevator.x1&&bx<=elevator.x2&&by>=elevator.y1&&by<=elevator.y2){
-      if(nearElevator())enterElevator();
-      else document.getElementById('notice').textContent='엘리베이터 앞까지 이동한 뒤 E키를 누르거나 문을 클릭하세요';
+      if(nearElevator()) enterElevator(); else approachClickedDoor(elevator,indoorBaseW,indoorBaseH,x,y);
       return;
     }
     if(bx>=exitDoor.x1&&bx<=exitDoor.x2&&by>=exitDoor.y1&&by<=exitDoor.y2){
-      if(nearExitDoor())exitToOutdoor();
-      else document.getElementById('notice').textContent='출입문 앞까지 이동한 뒤 E키를 누르거나 문을 클릭하세요';
+      if(nearExitDoor()) exitToOutdoor(); else approachClickedDoor(exitDoor,indoorBaseW,indoorBaseH,x,y);
       return;
     }
   }
   if(scene===3){
     const bx=x*thirdBaseW/MAP_W,by=y*thirdBaseH/MAP_H;
-    if(bx>=storageDoor.x1&&bx<=storageDoor.x2&&by>=storageDoor.y1&&by<=storageDoor.y2){if(nearStorageDoor())startStorageDialog();return;}
-    if(bx>=chairmanDoor.x1&&bx<=chairmanDoor.x2&&by>=chairmanDoor.y1&&by<=chairmanDoor.y2){if(nearChairmanDoor())startChairmanDialog();return;}
+    if(bx>=storageDoor.x1&&bx<=storageDoor.x2&&by>=storageDoor.y1&&by<=storageDoor.y2){if(nearStorageDoor()) startStorageDialog(); else approachClickedDoor(storageDoor,thirdBaseW,thirdBaseH,x,y);return;}
+    if(bx>=chairmanDoor.x1&&bx<=chairmanDoor.x2&&by>=chairmanDoor.y1&&by<=chairmanDoor.y2){if(nearChairmanDoor()) startChairmanDialog(); else approachClickedDoor(chairmanDoor,thirdBaseW,thirdBaseH,x,y);return;}
     if(bx>=thirdElevator.x1&&bx<=thirdElevator.x2&&by>=thirdElevator.y1&&by<=thirdElevator.y2){
-      if(nearThirdElevator())returnToSecondFloor();
-      else document.getElementById('notice').textContent='엘리베이터 앞까지 이동한 뒤 E키를 누르거나 문을 클릭하세요';
+      if(nearThirdElevator()) returnToSecondFloor(); else approachClickedDoor(thirdElevator,thirdBaseW,thirdBaseH,x,y,85);
       return;
     }
   }
   if(scene===4){
     const bx=x*chairmanBaseW/MAP_W,by=y*chairmanBaseH/MAP_H;
     if(bx>=chairmanExit.x1&&bx<=chairmanExit.x2&&by>=chairmanExit.y1&&by<=chairmanExit.y2){
-      if(nearChairmanExit())leaveChairmanRoom();return;
+      if(nearChairmanExit()) leaveChairmanRoom(); else approachClickedDoor(chairmanExit,chairmanBaseW,chairmanBaseH,x,y);return;
     }
   }
   if(scene===6){
     const bx=x*storageBaseW/MAP_W,by=y*storageBaseH/MAP_H;
     if(bx>=storagePinDrawer.x1&&bx<=storagePinDrawer.x2&&by>=storagePinDrawer.y1&&by<=storagePinDrawer.y2){if(nearStoragePinDrawer())openStoragePin();return;}
-    if(bx>=storageExit.x1&&bx<=storageExit.x2&&by>=storageExit.y1&&by<=storageExit.y2){if(nearStorageExit())leaveStorageRoom();return;}
+    if(bx>=storageExit.x1&&bx<=storageExit.x2&&by>=storageExit.y1&&by<=storageExit.y2){if(nearStorageExit()) leaveStorageRoom(); else approachClickedDoor(storageExit,storageBaseW,storageBaseH,x,y);return;}
   }
   if(scene===5){
     const bx=x*restroomBaseW/MAP_W,by=y*restroomBaseH/MAP_H;
@@ -1072,7 +1082,7 @@ canvas.addEventListener('pointerdown',e=>{
       return;
     }
     if(bx>=restroomExit.x1&&bx<=restroomExit.x2&&by>=restroomExit.y1&&by<=restroomExit.y2){
-      if(nearRestroomExit())leaveMensRoom();
+      if(nearRestroomExit()) leaveMensRoom(); else approachClickedDoor(restroomExit,restroomBaseW,restroomBaseH,x,y);
       return;
     }
   }
@@ -1092,6 +1102,17 @@ function moveClick(dt){
   }
 }
 function move(dt){if(storageEndingPhase){updateStorageEnding(dt);return;}if(!storagePinOverlay.hidden||storageCardDialogStep>=0){wasMoving=false;return;}if(boardDialogIndex>=0||trashDialogIndex>=0||chairDialogIndex>=0||plantDialogIndex>=0||storageDialogIndex>=0){wasMoving=false;return;}const oldX=player.x,oldY=player.y;let dx=Number(keys.has('arrowright')||keys.has('d'))-Number(keys.has('arrowleft')||keys.has('a'));let dy=Number(keys.has('arrowdown')||keys.has('s'))-Number(keys.has('arrowup')||keys.has('w'));if(!dx&&!dy){moveClick(dt);wasMoving=Math.hypot(player.x-oldX,player.y-oldY)>0.01;return;}const len=Math.hypot(dx,dy);dx/=len;dy/=len;const dist=(keys.has('shift')?220:135)*dt;const nx=player.x+dx*dist,ny=player.y+dy*dist;if(canStand(nx,player.y))player.x=nx;if(canStand(player.x,ny))player.y=ny;if(Math.abs(dx)>Math.abs(dy))player.dir=dx>0?'right':'left';else player.dir=dy>0?'down':'up';player.walk+=dt*11;wasMoving=Math.hypot(player.x-oldX,player.y-oldY)>0.01}
+function drawClickMarker(t){
+ if(!clickPath.length)return;
+ const {x,y}=clickPath[clickPath.length-1];
+ ctx.save();
+ // 클릭한 목적지: 연노란색 반투명 가로 타원 (그림자 느낌)
+ ctx.fillStyle='rgba(255, 239, 153, 0.6)';
+ ctx.beginPath();
+ ctx.ellipse(x,y,23,9,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.restore();
+}
 function drawPlayer(){
   const frames=sprites[player.dir]||sprites.down;
   const frameIndex=wasMoving?Math.floor(spriteTime*SPRITE_FPS)%frames.length:0;
@@ -1151,8 +1172,8 @@ function frame(t){const dt=Math.min((t-last)/1000||0,.05);last=t;if(storageEndin
 const vw=viewW/zoom,vh=viewH/zoom;
 camX=vw>=MAP_W?(MAP_W-vw)/2:Math.max(0,Math.min(MAP_W-vw,player.x-vw/2));
 camY=vh>=MAP_H?(MAP_H-vh)/2:Math.max(0,Math.min(MAP_H-vh,player.y-vh/2));
-ctx.save();ctx.scale(zoom,zoom);ctx.translate(-camX,-camY);if(image.complete&&image.naturalWidth)ctx.drawImage(image,0,0,MAP_W,MAP_H);else{ctx.fillStyle='#11141f';ctx.fillRect(0,0,MAP_W,MAP_H)}if(debug)drawDebug();drawPlayer();ctx.restore();requestAnimationFrame(frame)}requestAnimationFrame(frame);
-image.onerror=()=>{document.getElementById('notice').textContent=`map_${scene}.png 파일을 map.html과 같은 폴더에 넣어주세요`};
+ctx.save();ctx.scale(zoom,zoom);ctx.translate(-camX,-camY);if(image.complete&&image.naturalWidth)ctx.drawImage(image,0,0,MAP_W,MAP_H);else{ctx.fillStyle='#11141f';ctx.fillRect(0,0,MAP_W,MAP_H)}if(debug)drawDebug();drawClickMarker(t);drawPlayer();ctx.restore();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+image.onerror=()=>{document.getElementById('notice').textContent=`images/map_${scene}.png 파일을 map.html과 같은 폴더에 넣어주세요`};
 
 // ESC 저장/불러오기: map.html의 실제 플레이 상태
 window.gwCaptureState=()=>({scene,px:player.x,py:player.y,dir:player.dir,zoom,trashKeyObtained,storageKeyObtained,storageDoorOpened,storageDrawerUnlocked,storageCardKeyObtained,chapterOneEnding:storageEndingPhase>0,chairmanDoorOpened:typeof chairmanDoorOpened!=='undefined'?chairmanDoorOpened:false});
@@ -1160,7 +1181,7 @@ window.gwRestoreState=(state)=>{
  if(window.mapDateIntroDismiss)window.mapDateIntroDismiss(false);
  if(!state||![1,2,3,4,5,6].includes(Number(state.scene)))return;
  const id=Number(state.scene);
- const mapImages={1:'./map_1.png',2:'./map_2.png',3:'./map_3.png',4:'./map_4.png',5:'./map_5.png',6:'./map_6.png'};
+ const mapImages={1:'images/map_1.png',2:'images/map_2.png',3:'images/map_3.png',4:'images/map_4.png',5:'images/map_5.png',6:'images/map_6.png'};
  scene=id;image.src=mapImages[id];
  const srcImg={1:null,2:nextMap,3:thirdMap,4:chairmanMap,5:restroomMap,6:storageMap}[id];
  const dims={1:[1774,887],2:[1472,1024],3:[1774,887],4:[1536,1024],5:[1536,1024],6:[1536,1024]}[id];
@@ -1204,16 +1225,17 @@ function typingSound(){
  if(!noiseBuffer){noiseBuffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.025),ctx.sampleRate);const samples=noiseBuffer.getChannelData(0);for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*Math.pow(1-i/samples.length,4);}
  const now=ctx.currentTime,source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
  source.buffer=noiseBuffer;filter.type='bandpass';filter.frequency.value=1600+Math.random()*400;filter.Q.value=.8;
- gain.gain.setValueAtTime(.035,now);gain.gain.exponentialRampToValueAtTime(.001,now+.025);
+ gain.gain.setValueAtTime(.14,now);gain.gain.exponentialRampToValueAtTime(.001,now+.025);
  source.connect(filter);filter.connect(gain);gain.connect(masterGain);source.start(now);source.stop(now+.025);
 }
 function finish(){finished=true;clearTimeout(timer);cursor.style.display='none';guide.classList.add('visible');}
-function typeNext(){const chars=Array.from(MESSAGE);if(index>=chars.length){finish();return;}const ch=chars[index++];text.textContent+=ch;if(ch.trim())typingSound();timer=setTimeout(typeNext,SPEED);}
+const dateIntroChars=Array.from(MESSAGE);
+function typeNext(){const chars=dateIntroChars;if(index>=chars.length){finish();return;}const ch=chars[index++];text.textContent+=ch;if(ch.trim())typingSound();timer=setTimeout(typeNext,SPEED);}
 function dismiss(showOpeningDialog=true){
  clearTimeout(timer);overlay.hidden=true;window.mapDateIntroActive=false;
  if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{});
  if(showOpeningDialog){
-  // 기존 chat.png 대화창을 재사용하며, 첫 클릭으로 닫히도록 마지막 단계에 둡니다.
+  // 기존 images/chat.png 대화창을 재사용하며, 첫 클릭으로 닫히도록 마지막 단계에 둡니다.
   const dialog=document.getElementById('boardDialog');
   const line=document.getElementById('boardLine');
   if(dialog&&line){
